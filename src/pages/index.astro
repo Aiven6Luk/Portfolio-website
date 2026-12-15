@@ -11,8 +11,8 @@ const t = useTranslations(lang);
 const projects = (await getCollection('projects', (p) => p.id.startsWith('pl/') && p.data.listed)).sort((a, b) => a.data.order - b.data.order);
 
 // TODO: podmienić na prawdziwe dane kontaktowe (nie wpisuję ich bez Twojej zgody).
-const email = 'kontakt@twoja-domena.pl';
-const linkedin = 'https://www.linkedin.com/in/';
+const email = 'lukaszmiwaniec@gmail.com';
+const linkedin = 'https://www.linkedin.com/in/%C5%82ukasz-iwaniec/';
 const cvHref = '/cv/lukasz-iwaniec-cv.pdf';
 
 const ai = [
@@ -155,7 +155,7 @@ const path = [
         Szukam roli Product Designera. Napisz do mnie.
       </h2>
       <div class="contact-row" data-reveal>
-        <a class="contact-email" href={`mailto:${email}`}>{email}</a>
+        <a class="contact-email" href={`mailto:${email}`}>{email.split('@')[0]}@<wbr />{email.split('@')[1]}</a>
         <button class="btn btn--primary" type="button" data-copy={email}>
           <span data-copy-label>{t('contact.copy')}</span>
         </button>
@@ -262,16 +262,20 @@ const path = [
   .eyebrow--ink { color: var(--color-accent-on-ink); }
   .contact-title { max-width: 14ch; }
   .contact-row { display: grid; gap: var(--space-5); justify-items: start; }
+  /* Na telefonie mniejszy stopień, żeby adres mieścił się w jednej linii; awaryjnie łamie się po @ */
   .contact-email {
-    font-size: var(--fs-h3);
-    line-height: var(--lh-h3);
+    font-size: var(--fs-lead);
+    line-height: var(--lh-lead);
     font-weight: var(--weight-semibold);
     color: var(--color-on-ink);
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-underline-offset: 0.2em;
     text-decoration-color: var(--color-accent-on-ink);
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
+  }
+  @media (min-width: 40rem) {
+    .contact-email { font-size: var(--fs-h3); line-height: var(--lh-h3); }
   }
   .contact-email:hover { color: var(--color-accent-on-ink); }
   .contact-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); padding: 0; }
