@@ -5,8 +5,9 @@ interface Props {
   variant: 'canvas' | 'tokens' | 'ai' | 'mobile';
   label: string;
   class?: string;
+  decorative?: boolean; // true = obraz ozdobny (np. w karcie, gdzie tytuł jest obok)
 }
-const { variant, label, class: className } = Astro.props;
+const { variant, label, class: className, decorative = false } = Astro.props;
 
 const ink = '#0a0a0a';
 const g1 = '#ffffff';
@@ -19,8 +20,9 @@ const acc = '#ff4b33';
 <svg
   class:list={['cover', className]}
   viewBox="0 0 1600 1000"
-  role="img"
-  aria-label={label}
+  role={decorative ? undefined : 'img'}
+  aria-label={decorative ? undefined : label}
+  aria-hidden={decorative ? 'true' : undefined}
   preserveAspectRatio="xMidYMid slice"
 >
   <rect width="1600" height="1000" fill="#f4f4f5" />

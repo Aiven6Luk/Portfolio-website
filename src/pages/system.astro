@@ -1,0 +1,231 @@
+---
+import Base from '../layouts/Base.astro';
+import Decision from '../components/case/Decision.astro';
+import AiBox from '../components/case/AiBox.astro';
+import { readTokens, tokenAt, contrast, remToPx } from '../lib/tokens';
+
+const colors = readTokens('color-');
+const hex = (name: string) => colors.find((c) => c.name === name)?.value ?? '#000000';
+
+// Pary, których strona faktycznie używa. min: 4.5 dla tekstu, 3 dla dużego tekstu i elementów UI.
+const pairs = [
+  { fg: 'color-text', bg: 'color-bg', use: 'Tekst', min: 4.5 },
+  { fg: 'color-text', bg: 'color-surface', use: 'Tekst na szarym tle', min: 4.5 },
+  { fg: 'color-text-muted', bg: 'color-bg', use: 'Metadane, podpisy', min: 4.5 },
+  { fg: 'color-text-muted', bg: 'color-surface', use: 'Metadane na szarym tle', min: 4.5 },
+  { fg: 'color-secondary', bg: 'color-bg', use: 'Linki, hover, mały tekst w akcencie', min: 4.5 },
+  { fg: 'color-secondary', bg: 'color-surface', use: 'Mały tekst w akcencie na szarym tle', min: 4.5 },
+  { fg: 'color-on-accent', bg: 'color-accent', use: 'Tekst na przycisku głównym', min: 4.5 },
+  { fg: 'color-on-ink', bg: 'color-secondary', use: 'Przycisk główny po najechaniu', min: 4.5 },
+  { fg: 'color-accent', bg: 'color-bg', use: 'Wypełnienia, ikony, duży tekst', min: 3 },
+  { fg: 'color-border-strong', bg: 'color-bg', use: 'Obrys przycisku drugorzędnego', min: 3 },
+  { fg: 'color-on-ink', bg: 'color-ink', use: 'Tekst w sekcji kontakt', min: 4.5 },
+  { fg: 'color-on-ink-muted', bg: 'color-ink', use: 'Tekst drugorzędny na ciemnym', min: 4.5 },
+  { fg: 'color-accent-on-ink', bg: 'color-ink', use: 'Akcent na ciemnym', min: 4.5 },
+].map((p) => ({ ...p, ratio: contrast(hex(p.fg), hex(p.bg)) }));
+
+const type = [
+  { token: 'display', label: 'Display', sample: 'Projektuję produkty', cls: 't-display' },
+  { token: 'h1', label: 'Nagłówek 1', sample: 'Tytuł case study', cls: 't-h1' },
+  { token: 'h2', label: 'Nagłówek 2', sample: 'Nagłówek sekcji', cls: 't-h2' },
+  { token: 'title', label: 'Tytuł karty', sample: 'Projekt A: konfigurator', cls: 't-title' },
+  { token: 'h3', label: 'Nagłówek 3', sample: 'Podsekcja i tytuł bloku', cls: 't-h3' },
+  { token: 'lead', label: 'Lead', sample: 'Wstęp, TL;DR i ważniejsze akapity.', cls: 't-lead' },
+  { token: 'body', label: 'Tekst', sample: 'Zwykły tekst. Linia ma maksymalnie około 68 znaków, żeby czytało się wygodnie.', cls: '' },
+  { token: 'small', label: 'Mały', sample: 'Metadane, podpisy pod obrazami, przyciski.', cls: 't-small' },
+  { token: 'label', label: 'Etykieta', sample: 'Rola, zespół, rok', cls: 't-label' },
+].map((t) => ({
+  ...t,
+  sizes: ([0, 1, 2] as const).map((bp) => `${remToPx(tokenAt(`fs-${t.token}`, bp) ?? '')}/${remToPx(tokenAt(`lh-${t.token}`, bp) ?? '')}`),
+}));
+
+const spaces = readTokens('space-').map((s) => ({ ...s, px: remToPx(s.value) }));
+const radii = readTokens('radius-').filter((r) => r.name !== 'radius-full');
+const motion = [...readTokens('duration-'), ...readTokens('ease-')];
+const fmt = (n: number) => n.toFixed(2).replace('.', ',');
+---
+
+<Base title="Design system" description="Tokeny, kontrasty i komponenty, z których zbudowana jest ta strona.">
+  <div class="container sys">
+    <header class="sys-head">
+      <p class="t-label eyebrow">Design system</p>
+      <h1 class="t-h1">Z czego zbudowana jest ta strona</h1>
+      <p class="t-lead measure">
+        Wszystkie kolory, rozmiary i odstępy pochodzą z jednego pliku z tokenami. Ta podstrona czyta go przy każdym budowaniu, więc pokazuje to, co naprawdę jest na stronie. Kontrasty są liczone automatycznie według WCAG 2.2.
+      </p>
+    </header>
+
+    <nav class="sys-nav" aria-label="Sekcje design systemu">
+      <ul role="list">
+        {['Kolory', 'Kontrast', 'Typografia', 'Odstępy', 'Kształt i ruch', 'Komponenty'].map((s, i) => (
+          <li><a href={`#s${i + 1}`}>{s}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <section id="s1" class="sys-section" aria-labelledby="s1-t">
+      <h2 id="s1-t" class="t-h2">Kolory</h2>
+      <ul role="list" class="swatches">
+        {colors.map((c) => (
+          <li class="swatch">
+            <span class="chip" style={`background: var(--${c.name})`}></span>
+            <span class="swatch-name">{c.name.replace('color-', '')}</span>
+            <span class="t-small t-muted">{c.value}</span>
+            {c.comment && <span class="t-small t-muted">{c.comment.replace(/\(.*?\)/g, '').trim()}</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="s2" class="sys-section" aria-labelledby="s2-t">
+      <h2 id="s2-t" class="t-h2">Kontrast</h2>
+      <p class="measure">Próg AA: 4,5:1 dla tekstu, 3:1 dla dużego tekstu (od 24 px) i elementów interfejsu.</p>
+      <ul role="list" class="pairs">
+        {pairs.map((p) => (
+          <li class="pair">
+            <span class="pair-sample" style={`background: var(--${p.bg}); color: var(--${p.fg})`} aria-hidden="true">Aa</span>
+            <span class="pair-use">{p.use}</span>
+            <span class="t-small t-muted">{hex(p.fg)} na {hex(p.bg)}</span>
+            <span class:list={['pair-ratio', { fail: p.ratio < p.min }]}>
+              {fmt(p.ratio)}:1 <span class="t-small">{p.ratio >= p.min ? `AA (min. ${fmt(p.min)})` : 'za mało'}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="s3" class="sys-section" aria-labelledby="s3-t">
+      <h2 id="s3-t" class="t-h2">Typografia</h2>
+      <p class="measure">DM Sans, jeden krój na całej stronie. Rozmiary w pikselach dla telefonu, tabletu i desktopu. Interlinia zawsze na siatce 4 px.</p>
+      <ul role="list" class="type-list">
+        {type.map((t) => (
+          <li class="type-row">
+            <div class="type-meta">
+              <span class="t-label">{t.label}</span>
+              <span class="t-small t-muted">{t.sizes.join(' · ')}</span>
+            </div>
+            <p class={t.cls}>{t.sample}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="s4" class="sys-section" aria-labelledby="s4-t">
+      <h2 id="s4-t" class="t-h2">Odstępy</h2>
+      <p class="measure">Siatka 8 px, 4 px jako pół kroku. Odstęp między sekcjami: 96 / 128 / 160 px.</p>
+      <ul role="list" class="spaces">
+        {spaces.map((s) => (
+          <li>
+            <span class="t-small space-name">{s.name}</span>
+            <span class="space-bar" style={`width: var(--${s.name})`}></span>
+            <span class="t-small t-muted">{s.px} px</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="s5" class="sys-section" aria-labelledby="s5-t">
+      <h2 id="s5-t" class="t-h2">Kształt i ruch</h2>
+      <div class="two">
+        <ul role="list" class="radii">
+          {radii.map((r) => (
+            <li>
+              <span class="radius" style={`border-radius: var(--${r.name})`}></span>
+              <span class="t-small">{r.name} · {remToPx(r.value)} px</span>
+            </li>
+          ))}
+        </ul>
+        <ul role="list" class="motion">
+          {motion.map((m) => (
+            <li>
+              <span class="t-small">{m.name}</span>
+              <span class="t-small t-muted">{m.value}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <p class="measure t-small t-muted">Przy ustawieniu systemowym „ogranicz ruch” animacje są wyłączone, a treść jest widoczna od razu.</p>
+    </section>
+
+    <section id="s6" class="sys-section" aria-labelledby="s6-t">
+      <h2 id="s6-t" class="t-h2">Komponenty</h2>
+      <div class="components">
+        <div class="row">
+          <a class="btn btn--primary" href="#s6">Przycisk główny <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="#s6">Przycisk drugorzędny</a>
+          <a class="btn btn--primary btn--small" href="#s6">Mały</a>
+        </div>
+        <ul class="tags" aria-label="Przykładowe tagi"><li class="tag">B2B</li><li class="tag">Design system</li><li class="tag">AI</li></ul>
+        <p><a class="link" href="#s6">Link w treści</a></p>
+        <Decision title="Blok decyzji" considered="Co rozważałem." chosen="Co wybrałem." rejected="dlaczego odrzuciłem inne opcje." />
+        <AiBox tool="Narzędzie" usedFor="Do czego go użyłem." gave="Co to dało." failed="Gdzie zawiodło." />
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .sys { display: grid; gap: var(--block-gap); padding-block: var(--space-11) var(--section-gap); }
+  .sys-head { display: grid; gap: var(--space-6); }
+  .eyebrow { color: var(--color-secondary); }
+  .sys-nav ul { display: flex; flex-wrap: wrap; gap: var(--space-2); padding: 0; }
+  .sys-nav a {
+    display: inline-flex; align-items: center; min-height: var(--target-min);
+    padding-inline: var(--space-4); border-radius: var(--radius-full);
+    background: var(--color-surface); text-decoration: none; font-size: var(--fs-small); font-weight: var(--weight-medium);
+  }
+  .sys-nav a:hover { color: var(--color-secondary); }
+  .sys-section { display: grid; gap: var(--space-6); scroll-margin-top: calc(var(--header-height) + var(--space-6)); }
+
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: var(--space-5); padding: 0; }
+  .swatch { display: grid; gap: var(--space-1); align-content: start; }
+  .chip { height: 6rem; border-radius: var(--radius-lg); box-shadow: inset 0 0 0 1px var(--color-border); margin-bottom: var(--space-2); }
+  .swatch-name { font-weight: var(--weight-semibold); }
+
+  .pairs { display: grid; gap: 0; padding: 0; border-top: 1px solid var(--color-border); }
+  .pair {
+    display: grid; grid-template-columns: 4rem minmax(0, 1fr); column-gap: var(--space-5); row-gap: var(--space-1);
+    align-items: center; padding-block: var(--space-4); border-bottom: 1px solid var(--color-border);
+  }
+  .pair-sample {
+    grid-row: span 3; display: grid; place-items: center; width: 4rem; height: 4rem;
+    border-radius: var(--radius-md); font-weight: var(--weight-bold); font-size: var(--fs-h3);
+    box-shadow: inset 0 0 0 1px var(--color-border);
+  }
+  .pair-use { font-weight: var(--weight-semibold); }
+  .pair-ratio { font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; }
+  .pair-ratio.fail { color: var(--color-secondary); }
+
+  .type-list { display: grid; padding: 0; border-top: 1px solid var(--color-border); }
+  .type-row { display: grid; gap: var(--space-3); padding-block: var(--space-6); border-bottom: 1px solid var(--color-border); min-width: 0; }
+  .type-row p { overflow-wrap: anywhere; }
+  .type-meta { display: grid; gap: var(--space-1); }
+  :global(.t-title) { font-size: var(--fs-title); line-height: var(--lh-title); letter-spacing: var(--tracking-heading); font-weight: var(--weight-bold); }
+
+  .spaces { display: grid; gap: var(--space-3); padding: 0; }
+  .spaces li { display: grid; grid-template-columns: 6rem minmax(0, 1fr) 4rem; align-items: center; gap: var(--space-4); }
+  .space-bar { height: var(--space-4); background: var(--color-accent); border-radius: var(--radius-sm); max-width: 100%; }
+  .space-name { font-weight: var(--weight-medium); }
+
+  .two { display: grid; gap: var(--space-8); }
+  .radii { display: flex; flex-wrap: wrap; gap: var(--space-6); padding: 0; }
+  .radii li { display: grid; gap: var(--space-2); }
+  .radius { width: 6rem; height: 6rem; background: var(--color-surface); box-shadow: inset 0 0 0 1px var(--color-border-strong); }
+  .motion { display: grid; padding: 0; border-top: 1px solid var(--color-border); }
+  .motion li { display: flex; justify-content: space-between; gap: var(--space-4); padding-block: var(--space-3); border-bottom: 1px solid var(--color-border); }
+
+  .components { display: grid; gap: var(--space-6); max-width: 48rem; }
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+
+  @media (min-width: 40rem) {
+    .type-row { grid-template-columns: 12rem minmax(0, 1fr); gap: var(--space-8); align-items: baseline; }
+    .pair { grid-template-columns: 4rem minmax(0, 1fr) auto; }
+    .pair-sample { grid-row: span 2; }
+    .pair-ratio { grid-column: 3; grid-row: 1 / span 2; text-align: right; }
+    .pair-ratio .t-small { display: block; font-weight: var(--weight-regular); color: var(--color-text-muted); }
+  }
+  @media (min-width: 64rem) {
+    .two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sys { padding-top: var(--space-13); }
+  }
+</style>

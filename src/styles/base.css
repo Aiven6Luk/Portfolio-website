@@ -207,6 +207,16 @@ ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
   transform: translateY(var(--reveal-distance));
 }
 
+/* Przejście między stronami (karta projektu → case study). Tylko w przeglądarkach,
+   które to wspierają, i tylko bez prefers-reduced-motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-group(*) {
+    animation-duration: var(--duration-slow);
+    animation-timing-function: var(--ease-out);
+  }
+}
+
 /* Wejście hero: raz, przy załadowaniu strony */
 @keyframes rise {
   from { opacity: 0; transform: translateY(1rem); }

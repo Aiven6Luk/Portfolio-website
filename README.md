@@ -31,3 +31,14 @@ npm run build:preview  # kopia z linkami względnymi do preview/ (np. do otwarci
 - `#FF4B33` (akcent) nigdy na drobny tekst: do tego jest `#CC3320` (secondary).
 - Treść jest widoczna bez JS. Animacje wyłączają się przy `prefers-reduced-motion`.
 - Brak metryki = `[DO UZUPEŁNIENIA]`, nigdy zmyślona liczba.
+
+## Publikacja (darmowy hosting)
+
+Rekomendacja: **Cloudflare Pages** (darmowy plan, bez limitu ruchu, własna domena za darmo, podgląd każdej zmiany pod osobnym linkiem).
+
+1. Cloudflare → Workers & Pages → Create → Pages → Connect to Git → wybierz to repo.
+2. Framework preset: **Astro**. Build command: `npm run build`. Output directory: `dist`. Zmienna `NODE_VERSION` = `22`.
+3. Po pierwszym deployu: Custom domains → dodaj swoją domenę.
+4. Wpisz domenę w `astro.config.mjs` (`site`), żeby sitemap, canonical i robots.txt miały dobre adresy.
+
+Alternatywy działające tak samo: Netlify, Vercel (plan Hobby jest tylko do użytku niekomercyjnego, a portfolio się w nim mieści).

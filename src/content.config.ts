@@ -17,6 +17,7 @@ const projects = defineCollection({
     tags: z.array(z.string()).max(3),
     cover: z.enum(['canvas', 'tokens', 'ai', 'mobile']),
     sample: z.boolean().default(false),
+    listed: z.boolean().default(true), // false = nie pokazuj na liście projektów (np. mini case o stronie)
   }),
 });
 

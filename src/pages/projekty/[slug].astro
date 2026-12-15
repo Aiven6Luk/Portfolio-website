@@ -6,10 +6,14 @@ import { useTranslations, localizePath } from '../../i18n/ui';
 
 export async function getStaticPaths() {
   const all = (await getCollection('projects', (p) => p.id.startsWith('pl/'))).sort((a, b) => a.data.order - b.data.order);
-  return all.map((entry, i) => ({
-    params: { slug: entry.id.replace(/^pl\//, '') },
-    props: { entry, next: all[(i + 1) % all.length] },
-  }));
+  const listed = all.filter((p) => p.data.listed);
+  return all.map((entry) => {
+    const i = listed.indexOf(entry);
+    return {
+      params: { slug: entry.id.replace(/^pl\//, '') },
+      props: { entry, next: listed[(i + 1) % listed.length] },
+    };
+  });
 }
 
 const { entry, next } = Astro.props;
@@ -55,7 +59,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     </header>
 
     <div class="container">
-      <div class="case-cover rise" style="--rise-index:4">
+      <div class="case-cover rise" style={`--rise-index:4; view-transition-name: cover-${entry.id.replace(/^pl\//, '')}`}>
         <Cover variant={d.cover} label={`${d.title}: główny widok (placeholder)`} />
       </div>
     </div>

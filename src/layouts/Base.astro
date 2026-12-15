@@ -27,6 +27,11 @@ const fullTitle = title ? `${title} · Łukasz Iwaniec` : t('meta.title');
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content={lang === 'pl' ? 'pl_PL' : 'en_GB'} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    {altLangPath && <link rel="alternate" hreflang={lang === 'pl' ? 'en' : 'pl'} href={new URL(altLangPath, Astro.site)} />}
+    <link rel="alternate" hreflang={lang} href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
   </head>
   <body>
     <a class="skip-link" href="#main">{t('skip')}</a>
