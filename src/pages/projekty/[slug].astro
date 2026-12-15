@@ -60,6 +60,15 @@ const pad = (n: number) => String(n).padStart(2, '0');
       </div>
     </div>
 
+    <!-- Telefon i tablet: przewijany pasek rozdziałów przyklejony pod nagłówkiem -->
+    <nav class="toc-bar" aria-label={t('case.toc')}>
+      <ol role="list" class="toc-bar-list container" data-toc-bar>
+        {chapters.map((h, i) => (
+          <li><a href={`#${h.slug}`} data-toc-link><span class="toc-num">{pad(i + 1)}</span>{h.text}</a></li>
+        ))}
+      </ol>
+    </nav>
+
     <div class="container case-layout">
       <nav class="toc" aria-labelledby="toc-title">
         <p id="toc-title" class="t-label t-muted">{t('case.toc')}</p>
@@ -112,7 +121,15 @@ const pad = (n: number) => String(n).padStart(2, '0');
         for (const e of entries) {
           if (!e.isIntersecting) continue;
           links.forEach((a) => a.removeAttribute('aria-current'));
-          links.find((a) => a.hash === `#${e.target.id}`)?.setAttribute('aria-current', 'true');
+          const id = `#${e.target.id}`;
+          links.filter((a) => decodeURIComponent(a.hash) === id || a.hash === id).forEach((a) => a.setAttribute('aria-current', 'true'));
+          // Aktywny rozdział widoczny w pasku (przewijamy tylko pasek, nie stronę).
+          const bar = document.querySelector<HTMLElement>('[data-toc-bar]');
+          const active = bar?.querySelector<HTMLElement>('[aria-current="true"]');
+          if (bar && active && bar.offsetParent !== null) {
+            const dx = active.getBoundingClientRect().left - bar.getBoundingClientRect().left - parseFloat(getComputedStyle(bar).paddingLeft);
+            bar.scrollTo({ left: bar.scrollLeft + dx, behavior: 'smooth' });
+          }
         }
       },
       { rootMargin: '-20% 0px -70% 0px' },
@@ -159,9 +176,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
     position: absolute;
     left: 0;
     top: 0.45em;
-    font-family: var(--font-mono);
     font-size: var(--fs-label);
     line-height: var(--lh-label);
+    font-weight: var(--weight-semibold);
+    font-variant-numeric: tabular-nums;
     color: var(--color-secondary);
   }
 
@@ -186,20 +204,61 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .case-layout {
     display: grid;
     gap: var(--space-8);
-    padding-block: var(--block-gap) var(--section-gap);
+    padding-block: var(--space-9) var(--section-gap);
   }
   .toc { display: none; }
+
+  .toc-bar {
+    position: sticky;
+    top: calc(var(--header-height) + var(--safe-top));
+    z-index: 40;
+    background: var(--color-bg);
+    border-block: 1px solid var(--color-border);
+    margin-top: var(--space-9);
+    transition: top var(--duration-slow) var(--ease-out);
+  }
+  :global(html[data-header-hidden]) .toc-bar { top: var(--safe-top); }
+  .toc-bar-list {
+    display: flex;
+    gap: var(--space-2);
+    padding-block: var(--space-2);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .toc-bar-list::-webkit-scrollbar { display: none; }
+  .toc-bar-list li { flex: none; scroll-snap-align: start; }
+  .toc-bar-list a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--target-min);
+    padding-inline: var(--space-4);
+    border-radius: var(--radius-full);
+    font-size: var(--fs-small);
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+    white-space: nowrap;
+    color: var(--color-text-muted);
+    transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+  }
+  .toc-bar-list a:active { background: var(--color-surface); }
+  .toc-bar-list a[aria-current='true'] { background: var(--color-ink); color: var(--color-on-ink); }
+  .toc-bar-list a[aria-current='true'] .toc-num { color: var(--color-accent-on-ink); }
+  .toc-bar .toc-num { font-variant-numeric: tabular-nums; font-weight: var(--weight-semibold); }
 
   /* Treść case'a */
   .prose { counter-reset: chapter; min-width: 0; }
   .prose > :global(p), .prose > :global(h2) { max-width: var(--measure); }
   .prose :global(h2) {
+    scroll-margin-top: calc(var(--header-height) + var(--safe-top) + var(--space-12));
     font-size: var(--fs-h2);
     line-height: var(--lh-h2);
     letter-spacing: var(--tracking-heading);
     margin-top: var(--space-12);
     margin-bottom: var(--space-6);
-    scroll-margin-top: calc(var(--header-height) + var(--space-6));
   }
   .prose :global(h2:first-child) { margin-top: 0; }
   .prose :global(h2)::before {
@@ -207,11 +266,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
     content: counter(chapter, decimal-leading-zero);
     display: block;
     margin-bottom: var(--space-4);
-    font-family: var(--font-mono);
     font-size: var(--fs-label);
     line-height: var(--lh-label);
-    font-weight: var(--weight-medium);
-    letter-spacing: var(--tracking-label);
+    font-weight: var(--weight-semibold);
+    font-variant-numeric: tabular-nums;
     color: var(--color-secondary);
   }
   .prose > :global(p) { margin-bottom: var(--space-5); }
@@ -249,6 +307,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
 
   @media (min-width: 64rem) {
+    .toc-bar { display: none; }
+    .case-layout { padding-top: var(--block-gap); }
+    .prose :global(h2) { scroll-margin-top: calc(var(--header-height) + var(--space-6)); }
     .case-hero { padding-top: var(--space-10); padding-bottom: var(--space-10); }
     .case-meta { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .case-layout {
@@ -278,6 +339,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
     .toc a:hover { color: var(--color-text); }
     .toc a[aria-current='true'] { color: var(--color-text); font-weight: var(--weight-semibold); }
     .toc a[aria-current='true'] .toc-num { color: var(--color-secondary); }
-    .toc-num { font-family: var(--font-mono); font-size: var(--fs-label); color: var(--color-text-muted); }
+    .toc-num { font-variant-numeric: tabular-nums; font-weight: var(--weight-semibold); color: var(--color-text-muted); min-width: 1.5em; }
   }
 </style>

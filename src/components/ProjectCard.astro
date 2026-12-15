@@ -92,6 +92,13 @@ const href = localizePath(`/projekty/${slug}/`, lang);
   }
   .card-cta .arrow { transition: transform var(--duration-base) var(--ease-out); }
 
+  /* Dotyk: krótka informacja zwrotna zamiast hovera */
+  @media (hover: none) {
+    .card-link { transition: transform var(--duration-fast) var(--ease-out); }
+    .card-link:active { transform: scale(0.99); }
+    .card-link:active .card-title { text-decoration-color: var(--color-accent); }
+  }
+
   @media (hover: hover) and (pointer: fine) {
     .card-link:hover .card-media :global(svg) { transform: scale(1.03); }
     .card-link:hover .card-title { text-decoration-color: var(--color-accent); }

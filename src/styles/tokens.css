@@ -28,7 +28,6 @@
 
   /* ---------- Typografia ---------- */
   --font-sans: 'DM Sans Variable', 'DM Sans Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
   --weight-regular: 400;
   --weight-medium: 500;
@@ -43,14 +42,13 @@
   --fs-lead: 1.25rem;      --lh-lead: 2rem;         /* 20 / 32 */
   --fs-body: 1.125rem;     --lh-body: 1.75rem;      /* 18 / 28 */
   --fs-small: 0.9375rem;   --lh-small: 1.5rem;      /* 15 / 24 */
-  --fs-label: 0.8125rem;   --lh-label: 1.25rem;     /* 13 / 20, DM Mono */
+  --fs-label: 0.875rem;    --lh-label: 1.25rem;     /* 14 / 20: etykiety, metadane */
   --fs-title: 1.75rem;     --lh-title: 2.25rem;     /* 28 / 36: tytuły dużych kart */
   --fs-metric: 2.25rem;    --lh-metric: 2.5rem;     /* 36 / 40 */
 
   --tracking-display: -0.035em;
   --tracking-heading: -0.025em;
   --tracking-tight: -0.01em;
-  --tracking-label: 0.06em;
 
   --measure: 40rem;        /* ok. 68 znaków w linii */
 
@@ -76,9 +74,13 @@
   /* ---------- Siatka ---------- */
   --container-max: 75rem;           /* 1200 */
   --container-wide: 90rem;          /* 1440, dla obrazów na pełną szerokość */
-  --gutter: var(--space-4);         /* margines boczny */
+  --gutter: var(--space-5);         /* margines boczny: 24 na telefonie */
   --grid-gap: var(--space-4);       /* odstęp kolumn */
   --header-height: 4rem;            /* 64 */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
 
   /* ---------- Kształt ---------- */
   --radius-sm: 0.25rem;   /* 4: tagi */
@@ -87,7 +89,7 @@
   --radius-xl: 1.5rem;    /* 24: duże kadry */
   --radius-full: 999px;
 
-  --target-min: 2.75rem;  /* 44: minimalny cel dotykowy */
+  --target-min: 3rem;     /* 48: cel dotykowy (Material 48 dp, Apple HIG 44 pt) */
 
   /* ---------- Ruch ---------- */
   --duration-fast: 120ms;
@@ -129,7 +131,7 @@
     --fs-lead: 1.5rem;       --lh-lead: 2.25rem;      /* 24 / 36 */
     --fs-body: 1.25rem;      --lh-body: 2rem;         /* 20 / 32 */
     --fs-small: 1rem;        --lh-small: 1.5rem;      /* 16 / 24 */
-    --fs-label: 0.875rem;    --lh-label: 1.25rem;     /* 14 / 20 */
+    --fs-label: 0.9375rem;   --lh-label: 1.5rem;      /* 15 / 24 */
     --fs-title: 2.5rem;      --lh-title: 3rem;        /* 40 / 48 */
     --fs-metric: 3rem;       --lh-metric: 3.5rem;     /* 48 / 56 */
 
@@ -138,5 +140,16 @@
     --gutter: var(--space-8);
     --grid-gap: var(--space-5);
     --header-height: 4.5rem;    /* 72 */
+  }
+}
+
+/* Telefon poziomo (niska wysokość ekranu): nagłówki w skali mobilnej, żeby hero mieścił się na ekranie */
+@media (orientation: landscape) and (max-height: 30rem) {
+  :root {
+    --fs-display: 3rem;      --lh-display: 3.25rem;   /* 48 / 52 */
+    --fs-h1: 2.75rem;        --lh-h1: 3rem;           /* 44 / 48 */
+    --fs-h2: 2.25rem;        --lh-h2: 2.5rem;         /* 36 / 40 */
+    --section-gap: var(--space-11);
+    --header-height: 3.5rem;                          /* 56 */
   }
 }

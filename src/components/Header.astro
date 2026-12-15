@@ -51,7 +51,13 @@ const cvHref = '/cv/lukasz-iwaniec-cv.pdf';
       <ul role="list" class="mobile-list">
         {links.map((l) => <li><a href={l.href} data-menu-link>{l.label}</a></li>)}
       </ul>
-      <a class="btn btn--primary" href={cvHref}>{t('nav.cv')}</a>
+      <div class="mobile-foot">
+        <div class="lang lang--menu" role="group" aria-label={t('lang.switch')}>
+          <a href={lang === 'pl' ? home : otherHref} lang="pl" aria-current={lang === 'pl' ? 'true' : undefined}>Polski</a>
+          <a href={lang === 'en' ? home : otherHref} lang="en" aria-current={lang === 'en' ? 'true' : undefined}>English</a>
+        </div>
+        <a class="btn btn--primary" href={cvHref}>{t('nav.cv')}</a>
+      </div>
     </nav>
   </div>
 </header>
@@ -74,7 +80,10 @@ const cvHref = '/cv/lukasz-iwaniec-cv.pdf';
         const y = window.scrollY;
         if (header && !header.classList.contains('is-open')) {
           header.classList.toggle('is-scrolled', y > 8);
-          header.classList.toggle('is-hidden', y > lastY && y > 240);
+          const hide = y > lastY && y > 240;
+          header.classList.toggle('is-hidden', hide);
+          // Stan nagłówka dla elementów przyklejonych pod nim (np. spis treści case'a).
+          document.documentElement.toggleAttribute('data-header-hidden', hide);
         }
         lastY = y;
         ticking = false;
@@ -82,7 +91,10 @@ const cvHref = '/cv/lukasz-iwaniec-cv.pdf';
     },
     { passive: true },
   );
-  header?.addEventListener('focusin', () => header.classList.remove('is-hidden'));
+  header?.addEventListener('focusin', () => {
+    header.classList.remove('is-hidden');
+    document.documentElement.removeAttribute('data-header-hidden');
+  });
 
   function setMenu(open: boolean) {
     if (!btn || !menu || !header || !label) return;
@@ -90,6 +102,9 @@ const cvHref = '/cv/lukasz-iwaniec-cv.pdf';
     menu.hidden = !open;
     header.classList.toggle('is-open', open);
     document.body.style.overflow = open ? 'hidden' : '';
+    // Reszta strony nieaktywna dla klawiatury i czytnika, gdy menu jest otwarte.
+    document.querySelectorAll('main, footer').forEach((el) => el.toggleAttribute('inert', open));
+    if (open) menu.querySelector<HTMLElement>('a')?.focus();
     label.textContent = open ? (document.documentElement.lang === 'en' ? 'Close menu' : 'Zamknij menu') : 'Menu';
   }
   btn?.addEventListener('click', () => setMenu(btn.getAttribute('aria-expanded') !== 'true'));
@@ -107,10 +122,9 @@ const cvHref = '/cv/lukasz-iwaniec-cv.pdf';
     position: sticky;
     top: 0;
     z-index: 50;
-    height: var(--header-height);
-    background: rgb(255 255 255 / 0.82);
-    backdrop-filter: saturate(180%) blur(20px);
-    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    height: calc(var(--header-height) + var(--safe-top));
+    padding-top: var(--safe-top);
+    background: var(--color-bg);
     box-shadow: 0 1px 0 transparent;
     transition:
       transform var(--duration-slow) var(--ease-out),
@@ -165,7 +179,6 @@ const cvHref = '/cv/lukasz-iwaniec-cv.pdf';
     display: flex;
     align-items: center;
     gap: var(--space-1);
-    font-family: var(--font-mono);
     font-size: var(--fs-label);
     color: var(--color-text-muted);
   }
@@ -182,6 +195,15 @@ const cvHref = '/cv/lukasz-iwaniec-cv.pdf';
   .lang a[aria-current='true'] { color: var(--color-text); font-weight: var(--weight-medium); }
 
   .header-cv { display: none; }
+  .header-actions > .lang { display: none; }
+  .mobile-foot { display: grid; gap: var(--space-5); }
+  .lang--menu { gap: var(--space-2); font-size: var(--fs-body); }
+  .lang--menu a {
+    padding-inline: var(--space-4);
+    border-radius: var(--radius-full);
+    box-shadow: inset 0 0 0 1px var(--color-border);
+  }
+  .lang--menu a[aria-current='true'] { box-shadow: inset 0 0 0 2px var(--color-text); }
 
   .menu-btn {
     display: grid;
@@ -203,16 +225,25 @@ const cvHref = '/cv/lukasz-iwaniec-cv.pdf';
 
   .mobile-menu {
     position: fixed;
-    inset: var(--header-height) 0 0 0;
+    inset: calc(var(--header-height) + var(--safe-top)) 0 0 0;
+    height: calc(100dvh - var(--header-height) - var(--safe-top));
     background: var(--color-bg);
-    padding-block: var(--space-8);
+    padding-top: var(--space-6);
+    padding-bottom: calc(var(--space-8) + var(--safe-bottom));
     overflow-y: auto;
+    overscroll-behavior: contain;
   }
+  .mobile-menu .btn { width: 100%; }
   .mobile-menu .container { display: grid; gap: var(--space-8); align-content: start; }
-  .mobile-list { display: grid; gap: var(--space-2); }
+  .mobile-list { display: grid; }
+  .mobile-list { border-top: 1px solid var(--color-border); }
+  .mobile-list li { border-bottom: 1px solid var(--color-border); }
+  .mobile-list a:active { color: var(--color-secondary); }
   .mobile-list a {
-    display: block;
-    padding-block: var(--space-2);
+    display: flex;
+    align-items: center;
+    min-height: var(--space-10);
+    padding-block: var(--space-3);
     font-size: var(--fs-h2);
     line-height: var(--lh-h2);
     font-weight: var(--weight-bold);
@@ -220,9 +251,14 @@ const cvHref = '/cv/lukasz-iwaniec-cv.pdf';
     text-decoration: none;
   }
 
+  /* Tablet: jest miejsce na CV obok menu */
+  @media (min-width: 40rem) {
+    .header-cv { display: inline-flex; }
+    .header-actions > .lang { display: flex; }
+    .mobile-foot { display: none; }
+  }
   @media (min-width: 64rem) {
     .nav { display: block; }
-    .header-cv { display: inline-flex; }
     .menu-btn, .mobile-menu { display: none; }
   }
 </style>

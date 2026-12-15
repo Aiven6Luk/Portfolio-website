@@ -1,6 +1,4 @@
 @import '@fontsource-variable/dm-sans/wght.css';
-@import '@fontsource/dm-mono/400.css';
-@import '@fontsource/dm-mono/500.css';
 @import './tokens.css';
 
 /* Fallback dopasowany do metryk DM Sans: mniej skakania tekstu przy ładowaniu fontu. */
@@ -37,6 +35,7 @@ body {
   text-rendering: optimizeLegibility;
   font-optical-sizing: auto;
   overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
 }
 img, svg, video { display: block; max-width: 100%; height: auto; }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -91,20 +90,20 @@ ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
 }
 .t-muted { color: var(--color-text-muted); }
 .t-label {
-  font-family: var(--font-mono);
   font-size: var(--fs-label);
   line-height: var(--lh-label);
-  font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
+  font-weight: var(--weight-semibold);
 }
+.t-num { font-variant-numeric: tabular-nums; font-weight: var(--weight-semibold); }
 
 /* ---------- Układ ---------- */
 .container {
   width: 100%;
   max-width: calc(var(--container-max) + 2 * var(--gutter));
   margin-inline: auto;
-  padding-inline: var(--gutter);
+  /* Na telefonach z wycięciem (poziomo) treść nie wchodzi pod notch. */
+  padding-left: max(var(--gutter), var(--safe-left));
+  padding-right: max(var(--gutter), var(--safe-right));
 }
 .container--wide { max-width: calc(var(--container-wide) + 2 * var(--gutter)); }
 .section { padding-block: var(--section-gap); }
@@ -165,7 +164,7 @@ ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
     transform var(--duration-fast) var(--ease-out);
   text-box: trim-both cap alphabetic;
 }
-.btn:active { transform: scale(0.98); }
+.btn:active { transform: scale(0.97); }
 .btn--primary { background: var(--color-accent); color: var(--color-on-accent); }
 .btn--primary:hover { background: var(--color-secondary); color: var(--color-on-ink); }
 /* #CC3320 + biały = 5.17:1, więc hover zostaje w AA */
@@ -191,7 +190,7 @@ ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
   color: var(--color-text);
   font-size: var(--fs-label);
   line-height: var(--lh-label);
-  font-family: var(--font-mono);
+  font-weight: var(--weight-medium);
 }
 
 /* ---------- Ruch: reveal ----------
