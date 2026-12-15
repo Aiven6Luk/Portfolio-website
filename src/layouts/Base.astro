@@ -1,0 +1,67 @@
+---
+import '../styles/base.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { getLangFromUrl, useTranslations } from '../i18n/ui';
+
+interface Props {
+  title?: string;
+  description?: string;
+  altLangPath?: string; // odpowiednik strony w drugim języku
+}
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const { title, description = t('meta.description'), altLangPath } = Astro.props;
+const fullTitle = title ? `${title} · Łukasz Iwaniec` : t('meta.title');
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t('skip')}</a>
+    <Header lang={lang} altLangPath={altLangPath} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+
+    <script>
+      // Reveal przy scrollu: ukrywa tylko to, co jest poniżej ekranu, i odsłania raz.
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const items = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+      if (!reduce && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                e.target.classList.remove('reveal-pending');
+                io.unobserve(e.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -10% 0px', threshold: 0.05 },
+        );
+        const vh = window.innerHeight;
+        for (const el of items) {
+          if (el.getBoundingClientRect().top > vh) {
+            el.classList.add('reveal-pending');
+            io.observe(el);
+          }
+        }
+        // Bezpiecznik: przed drukiem wszystko widoczne.
+        window.addEventListener('beforeprint', () => items.forEach((el) => el.classList.remove('reveal-pending')));
+      }
+    </script>
+  </body>
+</html>

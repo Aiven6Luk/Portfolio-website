@@ -1,0 +1,48 @@
+---
+title: "Projekt B: design system white-label"
+order: 2
+summary: "Jeden zestaw komponentów dla wielu marek klientów. Zmiana marki to podmiana tokenów, a nie przerabianie ekranów."
+tldr:
+  - "Produkt sprzedawany wielu firmom musiał wyglądać jak ich własny, a każda zmiana wyglądu wymagała pracy deweloperów."
+  - "Współtworzyłem design system: strukturę tokenów, komponenty i dokumentację w repozytorium."
+  - "Nowy motyw dla klienta powstaje w godzinę zamiast kilku dni pracy zespołu."
+role: "Product Designer, design system"
+year: "2025"
+duration: "6 miesięcy"
+team:
+  - { role: "Product Designer", count: 2, me: true }
+  - { role: "Frontend Developer", count: 3 }
+tools: ["Claude Code", "VS Code", "Storybook", "Figma"]
+tags: ["Design system", "Tokeny", "White-label"]
+cover: tokens
+sample: true
+---
+import Decision from '../../../components/case/Decision.astro';
+import Figure from '../../../components/case/Figure.astro';
+
+## Kontekst i ograniczenia
+
+To jest treść przykładowa. Docelowo w tym miejscu znajdzie się case design systemu. Struktura jest taka sama jak w Projekcie A.
+
+## Problem i dlaczego był ważny
+
+Każdy klient chciał swoich kolorów, fontów i zaokrągleń. Bez systemu tokenów oznaczało to ręczne zmiany w dziesiątkach komponentów.
+
+## Proces i decyzje
+
+<Decision
+  title="Trzy poziomy tokenów czy dwa?"
+  considered="Dwa poziomy: wartości bazowe i tokeny komponentów."
+  chosen="Trzy poziomy: bazowe, semantyczne i komponentowe."
+  rejected="przy dwóch poziomach każdy motyw klienta wymagał zmian w tokenach komponentów."
+/>
+
+<Figure caption="Struktura tokenów: od wartości bazowych do komponentów." cover="tokens" />
+
+## Rezultat i metryki
+
+[DO UZUPEŁNIENIA]
+
+## Czego się nauczyłem
+
+[DO UZUPEŁNIENIA]

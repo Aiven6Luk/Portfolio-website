@@ -1,0 +1,13 @@
+---
+import Cover from '../Cover.astro';
+interface Props { caption: string; cover?: 'canvas' | 'tokens' | 'ai' | 'mobile' }
+const { caption, cover = 'canvas' } = Astro.props;
+---
+<figure class="fig" data-reveal>
+  <div class="fig-media"><Cover variant={cover} label={caption} /></div>
+  <figcaption class="t-small t-muted">{caption}</figcaption>
+</figure>
+<style>
+  .fig { display: grid; gap: var(--space-3); margin-block: var(--space-9); }
+  .fig-media { border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 16 / 10; }
+</style>

@@ -1,0 +1,33 @@
+---
+import { useTranslations, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="t-small">© {year} · {t('footer.rights')}</p>
+    <a class="t-small link" href="#main">{t('top')} ↑</a>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--color-ink);
+    color: var(--color-on-ink-muted);
+    padding-block: var(--space-6) var(--space-8);
+    border-top: 1px solid #27272a;
+  }
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-4);
+  }
+  .site-footer .link { color: var(--color-on-ink); text-decoration-color: #52525b; }
+  .site-footer .link:hover { color: var(--color-accent-on-ink); }
+  .site-footer a { display: inline-flex; align-items: center; min-height: var(--target-min); }
+</style>

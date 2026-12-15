@@ -1,0 +1,111 @@
+---
+import Cover from './Cover.astro';
+import { useTranslations, localizePath, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  slug: string;
+  title: string;
+  summary: string;
+  role: string;
+  year: string;
+  tags: string[];
+  cover: 'canvas' | 'tokens' | 'ai' | 'mobile';
+  sample?: boolean;
+  size?: 'large' | 'medium';
+  index?: number;
+}
+const { lang, slug, title, summary, role, year, tags, cover, sample, size = 'large', index = 0 } = Astro.props;
+const t = useTranslations(lang);
+const href = localizePath(`/projekty/${slug}/`, lang);
+---
+
+<article class:list={['card', `card--${size}`]} data-reveal style={`--reveal-index:${index}`}>
+  <a class="card-link" href={href}>
+    <div class="card-media">
+      <Cover variant={cover} label={`${title}: podgląd projektu`} />
+    </div>
+    <div class="card-body">
+      <div class="card-text">
+        <h3 class="card-title t-h3">{title}</h3>
+        <p class="card-summary">{summary}</p>
+      </div>
+      <div class="card-meta">
+        <dl class="meta">
+          <div><dt class="t-label t-muted">{t('project.role')}</dt><dd>{role}</dd></div>
+          <div><dt class="t-label t-muted">{t('project.year')}</dt><dd>{year}</dd></div>
+        </dl>
+        <ul class="tags" aria-label="Tagi">
+          {tags.map((tag) => <li class="tag">{tag}</li>)}
+        </ul>
+      </div>
+    </div>
+    <span class="card-cta t-small">
+      {t('project.cta')} <span class="arrow" aria-hidden="true">→</span>
+    </span>
+  </a>
+  {sample && <p class="sample-note t-label">{t('sample')}</p>}
+</article>
+
+<style>
+  .card { position: relative; display: grid; gap: var(--space-4); }
+  .card-link {
+    display: grid;
+    gap: var(--space-6);
+    text-decoration: none;
+    color: inherit;
+    border-radius: var(--radius-xl);
+  }
+  .card-media {
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    background: var(--color-surface);
+    aspect-ratio: 16 / 10;
+    isolation: isolate;
+  }
+  .card-media :global(svg) {
+    transition: transform var(--duration-reveal) var(--ease-out);
+  }
+  .card-body {
+    display: grid;
+    gap: var(--space-5);
+  }
+  .card-text { display: grid; gap: var(--space-3); }
+  .card-title {
+    text-decoration-line: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+    text-decoration-color: transparent;
+    transition: text-decoration-color var(--duration-base) var(--ease-out);
+  }
+  .card-summary { max-width: var(--measure); }
+  .card-meta { display: grid; gap: var(--space-4); align-content: start; }
+  .meta { display: flex; gap: var(--space-8); }
+  .meta div { display: grid; gap: var(--space-1); }
+  .meta dd { margin: 0; font-size: var(--fs-small); line-height: var(--lh-small); }
+  .card-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-weight: var(--weight-semibold);
+    min-height: var(--target-min);
+  }
+  .card-cta .arrow { transition: transform var(--duration-base) var(--ease-out); }
+
+  @media (hover: hover) and (pointer: fine) {
+    .card-link:hover .card-media :global(svg) { transform: scale(1.03); }
+    .card-link:hover .card-title { text-decoration-color: var(--color-accent); }
+    .card-link:hover .card-cta { color: var(--color-secondary); }
+    .card-link:hover .card-cta .arrow { transform: translateX(4px); }
+  }
+
+  @media (min-width: 64rem) {
+    .card--large .card-body {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+      gap: var(--space-8);
+    }
+    .card--large .card-meta { justify-items: start; }
+    .card--large .card-media { aspect-ratio: 16 / 9; }
+    .card--large .card-title { font-size: var(--fs-title); line-height: var(--lh-title); letter-spacing: var(--tracking-heading); font-weight: var(--weight-bold); }
+  }
+</style>

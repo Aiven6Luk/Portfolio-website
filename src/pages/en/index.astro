@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="English version" altLangPath="/">
+  <section class="container soon">
+    <p class="t-label sample-note">Work in progress</p>
+    <h1 class="t-h1">The English version is on its way.</h1>
+    <p class="t-lead">For now, the portfolio is available in Polish.</p>
+    <a class="btn btn--primary" href="/" lang="pl">Wersja polska <span class="arrow" aria-hidden="true">→</span></a>
+  </section>
+</Base>
+<style>
+  .soon { display: grid; gap: var(--space-6); justify-items: start; padding-block: var(--space-13); min-height: 70vh; align-content: center; }
+</style>

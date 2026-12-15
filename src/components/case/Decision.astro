@@ -1,0 +1,39 @@
+---
+// Blok decyzji: co rozważałem, co wybrałem, co odrzuciłem i dlaczego.
+import { getLangFromUrl, useTranslations } from '../../i18n/ui';
+interface Props { title: string; considered: string; chosen: string; rejected: string }
+const { title, considered, chosen, rejected } = Astro.props;
+const t = useTranslations(getLangFromUrl(Astro.url));
+---
+<aside class="decision" data-reveal>
+  <p class="t-label decision-kicker">Decyzja</p>
+  <h3 class="t-h3">{title}</h3>
+  <dl class="decision-grid">
+    <div><dt class="t-label t-muted">{t('decision.considered')}</dt><dd>{considered}</dd></div>
+    <div class="is-chosen"><dt class="t-label">{t('decision.chosen')}</dt><dd>{chosen}</dd></div>
+    <div><dt class="t-label t-muted">{t('decision.rejected')}</dt><dd>{rejected}</dd></div>
+  </dl>
+</aside>
+<style>
+  .decision {
+    display: grid;
+    gap: var(--space-5);
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    margin-block: var(--space-8);
+  }
+  .decision-kicker { color: var(--color-secondary); }
+  .decision-grid { display: grid; gap: var(--space-5); }
+  .decision-grid div { display: grid; gap: var(--space-2); align-content: start; }
+  .decision-grid dd { margin: 0; font-size: var(--fs-small); line-height: var(--lh-small); }
+  .decision-grid > div { padding-left: var(--space-4); border-left: 3px solid transparent; }
+  .is-chosen { border-left-color: var(--color-accent) !important; }
+  @media (min-width: 40rem) {
+    .decision { padding: var(--space-8); }
+  }
+  @media (min-width: 40rem) {
+    .decision-grid div { grid-template-columns: 9rem minmax(0, 1fr); column-gap: var(--space-5); }
+    .decision-grid dt { padding-top: var(--space-1); }
+  }
+</style>
