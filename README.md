@@ -28,7 +28,7 @@ npm run build:preview  # kopia z linkami względnymi do preview/ (np. do otwarci
 ## Zasady
 
 - Kolory tylko z tokenów. Kontrasty są policzone w komentarzach w `tokens.css` (WCAG AA).
-- `#FF4B33` (akcent) nigdy na drobny tekst: do tego jest `#CC3320` (secondary).
+- `#FF4B33` (akcent) nigdy na drobny tekst: do tego jest `#EC250A` (secondary). Uwaga: #EC250A ma 4.34:1 na białym, więc drobny tekst w nim nie spełnia AA (4.5). Gdyby to miało się zmienić, najbliższy odcień w AA to `#D72209`.
 - Treść jest widoczna bez JS. Animacje wyłączają się przy `prefers-reduced-motion`.
 - Brak metryki = `[DO UZUPEŁNIENIA]`, nigdy zmyślona liczba.
 

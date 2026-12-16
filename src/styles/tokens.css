@@ -17,7 +17,7 @@
 
   --color-accent: #ff4b33;           /* wypełnienia, duży tekst ≥24 px (3.33 / 3.03) */
   --color-on-accent: #0a0a0a;        /* tekst na akcencie (5.95) */
-  --color-secondary: #cc3320;        /* hover, linki, mały tekst w akcencie (5.17 / 4.70) */
+  --color-secondary: #ec250a;        /* hover, linki, etykiety (4.34 / 3.95). Świadomie poniżej AA dla drobnego tekstu, decyzja 16.12. Wersja AA: #d72209 */
 
   --color-ink: #0a0a0a;              /* ciemna sekcja kontakt */
   --color-on-ink: #ffffff;           /* 19.80 */

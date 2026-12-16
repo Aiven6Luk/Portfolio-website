@@ -72,7 +72,6 @@ const path = [
   <!-- PROJEKTY -->
   <section id="projekty" class="section projects container" aria-labelledby="projects-title">
     <header class="section-head" data-reveal>
-      <div class="ruler" aria-hidden="true"></div>
       <p class="t-label eyebrow">{t('projects.eyebrow')}</p>
       <h2 id="projects-title" class="t-h2">{t('projects.title')}</h2>
     </header>
@@ -100,7 +99,6 @@ const path = [
     <span class="shape-quarter ai-shape" aria-hidden="true"></span>
     <div class="container band-inner">
       <header class="section-head" data-reveal>
-        <div class="ruler" aria-hidden="true"></div>
         <p class="t-label eyebrow">Jak pracuję z AI</p>
         <h2 id="ai-title" class="t-h2">AI robi szkic. Decyzje zostają po mojej stronie.</h2>
       </header>
@@ -130,7 +128,6 @@ const path = [
       />
     </div>
     <header class="section-head about-head" data-reveal>
-      <div class="ruler" aria-hidden="true"></div>
       <p class="t-label eyebrow">{t('nav.about')}</p>
       <h2 id="about-title" class="t-h2">Najbardziej kręcą mnie trudne przypadki.</h2>
     </header>
@@ -158,7 +155,6 @@ const path = [
   <section id="kontakt" class="band band--ink band--shaped" aria-labelledby="contact-title">
     <span class="glow contact-glow" aria-hidden="true"></span>
     <div class="container contact">
-      <div class="ruler ruler--ink" aria-hidden="true"></div>
       <p class="t-label eyebrow eyebrow--ink">{t('nav.contact')}</p>
       <h2 id="contact-title" class="t-display contact-title" data-reveal>
         Szukam roli Product Designera. Napisz do mnie.
@@ -217,7 +213,6 @@ const path = [
   /* Plama światła za nagłówkiem, przy prawej krawędzi, z dala od leadu */
   .hero-glow { --glow-size: 28rem; top: 0; right: -12rem; }
   @media (min-width: 64rem) { .hero-glow { --glow-size: 52rem; top: 0; right: -16rem; } }
-  .section-head .ruler { margin-bottom: var(--space-4); }
 
   /* Pasy z kształtami: przycinamy to, co wystaje */
   .band--shaped { position: relative; overflow: clip; isolation: isolate; }
