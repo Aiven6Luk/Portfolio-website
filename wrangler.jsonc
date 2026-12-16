@@ -1,0 +1,11 @@
+// Konfiguracja hostingu na Cloudflare Workers (statyczne pliki, bez kodu serwera).
+// Build: npm run build → folder dist. Deploy: npx wrangler deploy.
+{
+  "name": "portfolio-website",
+  "compatibility_date": "2026-12-16",
+  "assets": {
+    "directory": "./dist/",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
