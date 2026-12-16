@@ -57,6 +57,7 @@ const href = localizePath(`/projekty/${slug}/`, lang);
   .card .sample-note { margin-top: calc(var(--space-2) * -1); }
   .card-media {
     overflow: hidden;
+    transition: box-shadow var(--duration-base) var(--ease-out);
     border-radius: var(--radius-xl);
     background: var(--color-surface);
     aspect-ratio: 16 / 10;
@@ -100,6 +101,8 @@ const href = localizePath(`/projekty/${slug}/`, lang);
 
   @media (hover: hover) and (pointer: fine) {
     .card:hover .card-media :global(svg) { transform: scale(1.03); }
+    /* Stan zaznaczenia jak w narzędziu do projektowania */
+    .card:hover .card-media { box-shadow: 0 0 0 2px var(--color-accent); }
     .card:hover .card-title { text-decoration-color: var(--color-accent); }
     .card:hover .card-cta { color: var(--color-secondary); }
     .card:hover .card-cta .arrow { transform: translateX(4px); }

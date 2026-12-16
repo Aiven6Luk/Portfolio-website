@@ -249,3 +249,111 @@ ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
   border-radius: 50%;
   background: var(--color-accent);
 }
+
+/* ==========================================================================
+   AKCENTY: motyw "linii pomocniczych" z narzędzia do projektowania.
+   Wszystko dekoracyjne (pseudo-elementy lub aria-hidden), nigdy pod
+   drobnym tekstem, żeby nie psuć kontrastu.
+   ========================================================================== */
+
+/* Etykieta sekcji: mały kwadratowy uchwyt, jak zaznaczenie w Figmie */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-secondary);
+}
+.eyebrow::before {
+  content: '';
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--color-accent);
+}
+
+/* Linijka: separator sekcji z podziałką co 8 px i odcinkiem akcentu 48 px */
+.ruler {
+  position: relative;
+  height: 0.75rem;
+  color: var(--color-accent);
+}
+.ruler::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 1px;
+  background: var(--ruler-line, var(--color-border));
+}
+.ruler::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: calc(3rem + 1px);
+  height: 100%;
+  background:
+    linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat,
+    linear-gradient(currentColor, currentColor) 0 0 / 1px 100% no-repeat,
+    linear-gradient(currentColor, currentColor) 100% 0 / 1px 100% no-repeat,
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 0.5rem) 0 100% / 100% 50% no-repeat;
+}
+.ruler--ink { --ruler-line: #27272a; color: var(--color-accent-on-ink); }
+
+/* Ramka zaznaczenia wokół słowa w nagłówku: obrys + cztery uchwyty */
+.sel {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+  padding-inline: 0.06em;
+  margin-inline: -0.06em;
+}
+.sel::before {
+  content: '';
+  position: absolute;
+  inset: 0.08em -0.02em -0.1em;
+  border: 2px solid var(--color-accent);
+  pointer-events: none;
+}
+.sel-h {
+  position: absolute;
+  width: 0.625rem;
+  height: 0.625rem;
+  background: var(--color-bg);
+  border: 2px solid var(--color-accent);
+  translate: -50% -50%;
+}
+.sel-h:nth-of-type(1) { left: -0.02em; top: 0.08em; }
+.sel-h:nth-of-type(2) { left: calc(100% + 0.02em); top: 0.08em; }
+.sel-h:nth-of-type(3) { left: -0.02em; top: calc(100% + 0.1em); }
+.sel-h:nth-of-type(4) { left: calc(100% + 0.02em); top: calc(100% + 0.1em); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sel::before { animation: sel-draw var(--duration-reveal) var(--ease-out) both; animation-delay: 600ms; }
+  .sel-h { animation: sel-pop var(--duration-base) var(--ease-out) both; animation-delay: 850ms; }
+}
+@keyframes sel-draw { from { clip-path: inset(0 100% 100% 0); } to { clip-path: inset(0); } }
+@keyframes sel-pop { from { scale: 0; } to { scale: 1; } }
+
+/* Miękka plama światła w akcencie (tło za nagłówkiem, z dala od tekstu) */
+.glow {
+  position: absolute;
+  z-index: -1;
+  width: var(--glow-size, 36rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 75 51 / var(--glow-alpha, 0.16)), transparent);
+  pointer-events: none;
+}
+
+/* Przezroczysty kształt: ćwiartka koła w akcencie, kotwiczona w prawym górnym rogu */
+.shape-quarter {
+  position: absolute;
+  z-index: 0;
+  width: var(--shape-size, 18rem);
+  aspect-ratio: 1;
+  border-radius: 0 0 0 100%;
+  background: rgb(255 75 51 / 0.06);
+  border-left: 1px solid rgb(255 75 51 / 0.4);
+  border-bottom: 1px solid rgb(255 75 51 / 0.4);
+  pointer-events: none;
+}

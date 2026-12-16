@@ -47,13 +47,15 @@ const path = [
 
 <Base altLangPath="/en/">
   <!-- HERO -->
+  <div class="hero-wrap">
+  <span class="glow hero-glow" aria-hidden="true"></span>
   <section class="hero container" aria-labelledby="hero-title">
     <p class="status t-label rise">
       <span class="status-dot" aria-hidden="true"></span>
       Product Designer · Wrocław lub zdalnie
     </p>
     <h1 id="hero-title" class="t-display hero-title rise" style="--rise-index:1">
-      Projektuję złożone produkty B2B tak, żeby dało się z&nbsp;nich korzystać bez instrukcji.
+      Projektuję złożone produkty B2B tak, żeby dało się z&nbsp;nich korzystać bez <span class="sel">instrukcji<span class="sel-h" aria-hidden="true"></span><span class="sel-h" aria-hidden="true"></span><span class="sel-h" aria-hidden="true"></span><span class="sel-h" aria-hidden="true"></span></span>.
     </h1>
     <div class="hero-bottom rise" style="--rise-index:2">
       <p class="t-lead hero-lead">
@@ -65,10 +67,12 @@ const path = [
       </div>
     </div>
   </section>
+  </div>
 
   <!-- PROJEKTY -->
   <section id="projekty" class="section projects container" aria-labelledby="projects-title">
     <header class="section-head" data-reveal>
+      <div class="ruler" aria-hidden="true"></div>
       <p class="t-label eyebrow">{t('projects.eyebrow')}</p>
       <h2 id="projects-title" class="t-h2">{t('projects.title')}</h2>
     </header>
@@ -92,9 +96,11 @@ const path = [
   </section>
 
   <!-- AI -->
-  <section id="ai" class="band band--surface" aria-labelledby="ai-title">
+  <section id="ai" class="band band--surface band--shaped" aria-labelledby="ai-title">
+    <span class="shape-quarter ai-shape" aria-hidden="true"></span>
     <div class="container band-inner">
       <header class="section-head" data-reveal>
+        <div class="ruler" aria-hidden="true"></div>
         <p class="t-label eyebrow">Jak pracuję z AI</p>
         <h2 id="ai-title" class="t-h2">AI robi szkic. Decyzje zostają po mojej stronie.</h2>
       </header>
@@ -124,6 +130,7 @@ const path = [
       />
     </div>
     <header class="section-head about-head" data-reveal>
+      <div class="ruler" aria-hidden="true"></div>
       <p class="t-label eyebrow">{t('nav.about')}</p>
       <h2 id="about-title" class="t-h2">Najbardziej kręcą mnie trudne przypadki.</h2>
     </header>
@@ -148,8 +155,10 @@ const path = [
   </section>
 
   <!-- KONTAKT -->
-  <section id="kontakt" class="band band--ink" aria-labelledby="contact-title">
+  <section id="kontakt" class="band band--ink band--shaped" aria-labelledby="contact-title">
+    <span class="glow contact-glow" aria-hidden="true"></span>
     <div class="container contact">
+      <div class="ruler ruler--ink" aria-hidden="true"></div>
       <p class="t-label eyebrow eyebrow--ink">{t('nav.contact')}</p>
       <h2 id="contact-title" class="t-display contact-title" data-reveal>
         Szukam roli Product Designera. Napisz do mnie.
@@ -202,7 +211,23 @@ const path = [
     background: var(--color-accent);
     box-shadow: 0 0 0 4px rgb(255 75 51 / 0.18);
   }
+  /* Pełna szerokość, przycięcie tylko w poziomie. Plama zaczyna zanikać, zanim dojdzie do nagłówka strony */
+  .hero-wrap { position: relative; isolation: isolate; overflow-x: clip; }
   .hero-title { max-width: 14ch; }
+  /* Plama światła za nagłówkiem, przy prawej krawędzi, z dala od leadu */
+  .hero-glow { --glow-size: 28rem; top: 0; right: -12rem; }
+  @media (min-width: 64rem) { .hero-glow { --glow-size: 52rem; top: 0; right: -16rem; } }
+  .section-head .ruler { margin-bottom: var(--space-4); }
+
+  /* Pasy z kształtami: przycinamy to, co wystaje */
+  .band--shaped { position: relative; overflow: clip; isolation: isolate; }
+  .band--shaped > .container { position: relative; z-index: 1; }
+  /* Ćwiartka koła w prawym górnym rogu sekcji AI, za nagłówkiem */
+  .ai-shape { --shape-size: 10rem; top: 0; right: 0; }
+  @media (min-width: 40rem) { .ai-shape { --shape-size: 16rem; } }
+  @media (min-width: 64rem) { .ai-shape { --shape-size: 22rem; } }
+  .contact-glow { --glow-size: 24rem; --glow-alpha: 0.22; right: -10rem; top: 50%; translate: 0 -50%; z-index: 0; }
+  @media (min-width: 64rem) { .contact-glow { --glow-size: 40rem; right: -12rem; } }
   .hero-bottom { display: grid; gap: var(--space-8); }
   .hero-lead { max-width: 36rem; }
   /* Telefon: przyciski na całą szerokość, w zasięgu kciuka */
