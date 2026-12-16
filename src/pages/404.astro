@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Nie ma takiej strony">
+  <section class="container nf">
+    <p class="t-label eyebrow">Błąd 404</p>
+    <h1 class="t-display">Tej strony tu nie ma.</h1>
+    <p class="t-lead measure">Może link się zestarzał, a może to literówka. Projekty są na stronie głównej.</p>
+    <a class="btn btn--primary" href="/">Wróć na stronę główną <span class="arrow" aria-hidden="true">→</span></a>
+  </section>
+</Base>
+<style>
+  .nf { display: grid; gap: var(--space-6); justify-items: start; align-content: center; min-height: 70vh; padding-block: var(--space-12); }
+  .eyebrow { color: var(--color-secondary); }
+</style>

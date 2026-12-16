@@ -1,0 +1,39 @@
+---
+import { useTranslations, localizePath, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="t-small">© {year} · {t('footer.rights')}</p>
+    <ul role="list" class="footer-links">
+      <li><a class="t-small link" href={localizePath('/projekty/jak-zbudowalem-to-portfolio/', lang)}>{t('footer.how')}</a></li>
+      <li><a class="t-small link" href={localizePath('/system/', lang)}>Design system</a></li>
+      <li><a class="t-small link" href="#main">{t('top')} <span aria-hidden="true">↑</span></a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--color-ink);
+    color: var(--color-on-ink-muted);
+    padding-top: var(--space-6);
+    padding-bottom: calc(var(--space-8) + var(--safe-bottom));
+    border-top: 1px solid #27272a;
+  }
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-4);
+  }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); padding: 0; }
+  .site-footer .link { color: var(--color-on-ink); text-decoration-color: #52525b; }
+  .site-footer .link:hover { color: var(--color-accent-on-ink); }
+  .site-footer a { display: inline-flex; align-items: center; min-height: var(--target-min); }
+</style>

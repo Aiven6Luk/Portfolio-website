@@ -1,0 +1,83 @@
+---
+title: "Projekt B: design system white-label"
+order: 2
+summary: "Jeden zestaw komponentów dla wielu marek klientów. Zmiana marki to podmiana tokenów, a nie przerabianie ekranów."
+tldr:
+  - "Produkt sprzedawany wielu firmom musiał wyglądać jak ich własny, a każda zmiana wyglądu wymagała pracy deweloperów."
+  - "Współtworzyłem design system: strukturę tokenów, komponenty i dokumentację w repozytorium."
+  - "Nowy motyw dla klienta powstaje w godzinę zamiast kilku dni pracy zespołu."
+role: "Product Designer, design system"
+year: "2025"
+duration: "6 miesięcy"
+team:
+  - { role: "Product Designer", count: 2, me: true }
+  - { role: "Frontend Developer", count: 3 }
+tools: ["Claude Code", "VS Code", "Storybook", "Figma"]
+tags: ["Design system", "Tokeny", "White-label"]
+cover: tokens
+sample: true
+---
+import Decision from '../../../components/case/Decision.astro';
+import AiBox from '../../../components/case/AiBox.astro';
+import Metrics from '../../../components/case/Metrics.astro';
+import Quote from '../../../components/case/Quote.astro';
+import Change from '../../../components/case/Change.astro';
+import Split from '../../../components/case/Split.astro';
+import Figure from '../../../components/case/Figure.astro';
+
+## Kontekst i ograniczenia
+
+Produkt był sprzedawany kilku firmom, a każda chciała, żeby wyglądał jak jej własny. Zespół miał trzech frontendowców i dwóch designerów, w tym mnie. Design system żył już w repozytorium, nie w Figmie, więc każda decyzja musiała mieć sens także w kodzie.
+
+## Problem i dlaczego był ważny
+
+Zmiana koloru marki wymagała poprawek w kilkudziesięciu komponentach. Każde nowe wdrożenie dla klienta zjadało kilka dni pracy deweloperów, a i tak coś się rozjeżdżało.
+
+<Split
+  leftTitle="Problemy techniczne"
+  left={["Kolory wpisane na sztywno w komponentach", "Brak warstwy znaczeń: ten sam szary do tła i obramowania", "Każdy motyw to osobna gałąź kodu"]}
+  rightTitle="Problemy użytkownika"
+  right={["Niespójny wygląd między ekranami", "Słaby kontrast w części motywów klientów", "Ciemny tryb działał tylko częściowo"]}
+/>
+
+## Proces i decyzje
+
+Zacząłem od audytu: wypisałem każdy kolor, rozmiar i odstęp użyty w kodzie. Wyszło ich kilka razy więcej, niż ktokolwiek się spodziewał.
+
+<Decision
+  title="Trzy poziomy tokenów czy dwa?"
+  considered="Dwa poziomy: wartości bazowe i tokeny komponentów."
+  chosen="Trzy poziomy: bazowe, semantyczne (np. tło, tekst, akcent) i komponentowe."
+  rejected="przy dwóch poziomach każdy motyw klienta wymagał zmian w tokenach komponentów."
+/>
+
+<Figure caption="Struktura tokenów: od wartości bazowych przez znaczenia do komponentów." cover="tokens" />
+
+## Rola AI w procesie
+
+<AiBox
+  tool="Claude Code"
+  usedFor="Audyt kodu pod kątem wartości wpisanych na sztywno, generowanie pierwszej wersji mapowania na tokeny."
+  gave="Audyt, który ręcznie zająłby kilka dni, był gotowy w jedno popołudnie."
+  failed="AI chętnie tworzyło nowe tokeny zamiast używać istniejących. Każdą propozycję sprawdzałem z listą."
+/>
+
+## Rozwiązanie
+
+<Change
+  title="Motyw klienta jako jeden plik"
+  before="Nowy klient oznaczał kilka dni poprawek w komponentach."
+  after="Nowy klient to plik z kilkunastoma wartościami bazowymi. Reszta liczy się sama."
+  cover="tokens"
+/>
+
+## Rezultat i metryki
+
+<Metrics items={[
+  { value: "[DO UZUPEŁNIENIA]", label: "Czas przygotowania motywu dla klienta", source: "Do zebrania: historia zadań w Jira" },
+  { value: "[DO UZUPEŁNIENIA]", label: "Liczba wartości przed i po audycie", source: "Do policzenia w repozytorium" },
+]} />
+
+## Czego się nauczyłem
+
+Design system to w połowie nazewnictwo. Najwięcej czasu zeszło na ustalenie, co znaczy „surface”, a nie na same kolory.

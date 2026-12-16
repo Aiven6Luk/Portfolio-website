@@ -1,0 +1,21 @@
+---
+interface Props { author: string; role?: string }
+const { author, role } = Astro.props;
+---
+<figure class="quote" data-reveal>
+  <blockquote class="t-lead"><slot /></blockquote>
+  <figcaption class="t-small">
+    <strong>{author}</strong>{role && <span class="t-muted">, {role}</span>}
+  </figcaption>
+</figure>
+<style>
+  .quote {
+    display: grid;
+    gap: var(--space-5);
+    margin-block: var(--space-9);
+    padding-left: var(--space-6);
+    border-left: 3px solid var(--color-accent);
+  }
+  .quote blockquote { font-weight: var(--weight-medium); }
+  .quote blockquote :global(p) { margin: 0; }
+</style>

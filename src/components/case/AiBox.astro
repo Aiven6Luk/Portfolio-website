@@ -1,0 +1,39 @@
+---
+// Blok AI: ten sam format w każdym case'ie.
+import { getLangFromUrl, useTranslations } from '../../i18n/ui';
+interface Props { tool: string; usedFor: string; gave: string; failed: string }
+const { tool, usedFor, gave, failed } = Astro.props;
+const t = useTranslations(getLangFromUrl(Astro.url));
+const rows = [
+  [t('ai.tool'), tool],
+  [t('ai.for'), usedFor],
+  [t('ai.saved'), gave],
+  [t('ai.failed'), failed],
+];
+---
+<aside class="ai-box" data-reveal>
+  <p class="t-label ai-kicker">{t('ai.box')}</p>
+  <dl class="ai-grid">
+    {rows.map(([k, v]) => <div><dt class="t-label">{k}</dt><dd>{v}</dd></div>)}
+  </dl>
+</aside>
+<style>
+  .ai-box {
+    display: grid;
+    gap: var(--space-6);
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    background: var(--color-ink);
+    color: var(--color-on-ink);
+    margin-block: var(--space-8);
+  }
+  .ai-kicker { color: var(--color-accent-on-ink); }
+  .ai-grid { display: grid; gap: var(--space-5); }
+  .ai-grid div { display: grid; gap: var(--space-2); }
+  .ai-grid dt { color: var(--color-on-ink-muted); }
+  .ai-grid dd { margin: 0; font-size: var(--fs-small); line-height: var(--lh-small); }
+  @media (min-width: 40rem) {
+    .ai-box { padding: var(--space-8); }
+    .ai-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-8); }
+  }
+</style>

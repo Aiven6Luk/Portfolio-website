@@ -1,0 +1,348 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Cover from '../../components/Cover.astro';
+import { useTranslations, localizePath } from '../../i18n/ui';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('projects', (p) => p.id.startsWith('pl/'))).sort((a, b) => a.data.order - b.data.order);
+  const listed = all.filter((p) => p.data.listed);
+  return all.map((entry) => {
+    const i = listed.indexOf(entry);
+    return {
+      params: { slug: entry.id.replace(/^pl\//, '') },
+      props: { entry, next: listed[(i + 1) % listed.length] },
+    };
+  });
+}
+
+const { entry, next } = Astro.props;
+const { Content, headings } = await render(entry);
+const lang = 'pl' as const;
+const t = useTranslations(lang);
+const d = entry.data;
+const chapters = headings.filter((h) => h.depth === 2);
+const nextSlug = next.id.replace(/^pl\//, '');
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<Base title={d.title} description={d.summary}>
+  <article class="case">
+    <header class="case-hero container">
+      <a class="back t-small" href={`${localizePath('/', lang)}#projekty`}>
+        <span aria-hidden="true">←</span> {t('case.back')}
+      </a>
+      {d.sample && <p class="sample-note t-label rise">{t('sample')}</p>}
+      <h1 class="t-h1 case-title rise" style="--rise-index:1">{d.title}</h1>
+
+      <ol class="tldr rise" style="--rise-index:2" aria-label="TL;DR">
+        {d.tldr.map((line) => <li class="t-lead">{line}</li>)}
+      </ol>
+
+      <dl class="case-meta rise" style="--rise-index:3">
+        <div><dt class="t-label t-muted">{t('case.role')}</dt><dd>{d.role}</dd></div>
+        <div>
+          <dt class="t-label t-muted">{t('case.team')}</dt>
+          <dd>
+            <ul role="list" class="team">
+              {d.team.map((m) => (
+                <li>
+                  {m.count > 1 ? `${m.count} × ` : ''}{m.role}{m.me && <strong class="me"> ({t('case.me')})</strong>}
+                </li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+        <div><dt class="t-label t-muted">{t('case.duration')}</dt><dd>{d.duration}</dd></div>
+        <div><dt class="t-label t-muted">{t('case.tools')}</dt><dd>{d.tools.join(', ')}</dd></div>
+      </dl>
+    </header>
+
+    <div class="container">
+      <div class="case-cover rise" style={`--rise-index:4; view-transition-name: cover-${entry.id.replace(/^pl\//, '')}`}>
+        <Cover variant={d.cover} label={`${d.title}: główny widok (placeholder)`} />
+      </div>
+    </div>
+
+    <!-- Telefon i tablet: przewijany pasek rozdziałów przyklejony pod nagłówkiem -->
+    <nav class="toc-bar" aria-label={t('case.toc')}>
+      <ol role="list" class="toc-bar-list container" data-toc-bar>
+        {chapters.map((h, i) => (
+          <li><a href={`#${h.slug}`} data-toc-link><span class="toc-num">{pad(i + 1)}</span>{h.text}</a></li>
+        ))}
+      </ol>
+    </nav>
+
+    <div class="container case-layout">
+      <nav class="toc" aria-labelledby="toc-title">
+        <p id="toc-title" class="t-label t-muted">{t('case.toc')}</p>
+        <ol role="list">
+          {chapters.map((h, i) => (
+            <li><a href={`#${h.slug}`} data-toc-link><span class="toc-num">{pad(i + 1)}</span>{h.text}</a></li>
+          ))}
+        </ol>
+      </nav>
+
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+
+    <aside class="next" aria-labelledby="next-title">
+      <div class="container">
+        <a class="next-link" href={localizePath(`/projekty/${nextSlug}/`, lang)}>
+          <span id="next-title" class="t-label t-muted">{t('case.next')}</span>
+          <span class="t-h2 next-title">{next.data.title} <span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+      </div>
+    </aside>
+  </article>
+
+  <div class="progress" aria-hidden="true"><span data-progress></span></div>
+</Base>
+
+<script>
+  // Pasek postępu czytania i podświetlenie bieżącej sekcji w spisie treści.
+  const bar = document.querySelector<HTMLElement>('[data-progress]');
+  const prose = document.querySelector<HTMLElement>('.prose');
+  const update = () => {
+    if (!bar || !prose) return;
+    const r = prose.getBoundingClientRect();
+    const total = r.height - window.innerHeight;
+    const p = Math.min(1, Math.max(0, -r.top / (total > 0 ? total : 1)));
+    bar.style.transform = `scaleX(${p})`;
+  };
+  window.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+  update();
+
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'));
+  const sections = links
+    .map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))))
+    .filter((el): el is HTMLElement => !!el);
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          links.forEach((a) => a.removeAttribute('aria-current'));
+          const id = `#${e.target.id}`;
+          links.filter((a) => decodeURIComponent(a.hash) === id || a.hash === id).forEach((a) => a.setAttribute('aria-current', 'true'));
+          // Aktywny rozdział widoczny w pasku (przewijamy tylko pasek, nie stronę).
+          const bar = document.querySelector<HTMLElement>('[data-toc-bar]');
+          const active = bar?.querySelector<HTMLElement>('[aria-current="true"]');
+          if (bar && active && bar.offsetParent !== null) {
+            const dx = active.getBoundingClientRect().left - bar.getBoundingClientRect().left - parseFloat(getComputedStyle(bar).paddingLeft);
+            bar.scrollTo({ left: bar.scrollLeft + dx, behavior: 'smooth' });
+          }
+        }
+      },
+      { rootMargin: '-20% 0px -70% 0px' },
+    );
+    sections.forEach((s) => io.observe(s));
+  }
+</script>
+
+<style>
+  .case-hero {
+    display: grid;
+    gap: var(--space-6);
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-9);
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--target-min);
+    width: fit-content;
+    text-decoration: none;
+    font-weight: var(--weight-medium);
+    color: var(--color-text-muted);
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+  .back:hover { color: var(--color-secondary); }
+  .case-title { max-width: 16ch; }
+
+  .tldr {
+    display: grid;
+    gap: var(--space-4);
+    max-width: 48rem;
+    margin: var(--space-4) 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: tldr;
+  }
+  .tldr li { position: relative; padding-left: var(--space-7); }
+  @media (min-width: 40rem) { .tldr li { padding-left: var(--space-8); } }
+  .tldr li::before {
+    counter-increment: tldr;
+    content: counter(tldr, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 0.45em;
+    font-size: var(--fs-label);
+    line-height: var(--lh-label);
+    font-weight: var(--weight-semibold);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-secondary);
+  }
+
+  .case-meta {
+    display: grid;
+    gap: var(--space-5);
+    margin-top: var(--space-6);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-border);
+  }
+  .case-meta div { display: grid; gap: var(--space-2); align-content: start; }
+  .case-meta dd { margin: 0; font-size: var(--fs-small); line-height: var(--lh-small); }
+  .team { display: grid; gap: var(--space-1); padding: 0; }
+  .me { font-weight: var(--weight-semibold); color: var(--color-secondary); }
+
+  .case-cover {
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+  }
+
+  .case-layout {
+    display: grid;
+    gap: var(--space-8);
+    padding-block: var(--space-9) var(--section-gap);
+  }
+  .toc { display: none; }
+
+  .toc-bar {
+    position: sticky;
+    top: calc(var(--header-height) + var(--safe-top));
+    z-index: 40;
+    background: var(--color-bg);
+    border-block: 1px solid var(--color-border);
+    margin-top: var(--space-9);
+    transition: top var(--duration-slow) var(--ease-out);
+  }
+  :global(html[data-header-hidden]) .toc-bar { top: var(--safe-top); }
+  .toc-bar-list {
+    display: flex;
+    gap: var(--space-2);
+    padding-block: var(--space-2);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .toc-bar-list::-webkit-scrollbar { display: none; }
+  .toc-bar-list li { flex: none; scroll-snap-align: start; }
+  .toc-bar-list a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--target-min);
+    padding-inline: var(--space-4);
+    border-radius: var(--radius-full);
+    font-size: var(--fs-small);
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+    white-space: nowrap;
+    color: var(--color-text-muted);
+    transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+  }
+  .toc-bar-list a:active { background: var(--color-surface); }
+  .toc-bar-list a[aria-current='true'] { background: var(--color-ink); color: var(--color-on-ink); }
+  .toc-bar-list a[aria-current='true'] .toc-num { color: var(--color-accent-on-ink); }
+  .toc-bar .toc-num { font-variant-numeric: tabular-nums; font-weight: var(--weight-semibold); }
+
+  /* Treść case'a */
+  .prose { counter-reset: chapter; min-width: 0; }
+  .prose > :global(p), .prose > :global(h2) { max-width: var(--measure); }
+  .prose :global(h2) {
+    scroll-margin-top: calc(var(--header-height) + var(--safe-top) + var(--space-12));
+    font-size: var(--fs-h2);
+    line-height: var(--lh-h2);
+    letter-spacing: var(--tracking-heading);
+    margin-top: var(--space-12);
+    margin-bottom: var(--space-6);
+  }
+  .prose :global(h2:first-child) { margin-top: 0; }
+  .prose :global(h2)::before {
+    counter-increment: chapter;
+    content: counter(chapter, decimal-leading-zero);
+    display: block;
+    margin-bottom: var(--space-4);
+    font-size: var(--fs-label);
+    line-height: var(--lh-label);
+    font-weight: var(--weight-semibold);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-secondary);
+  }
+  .prose > :global(p) { margin-bottom: var(--space-5); }
+  .prose :global(h3) { margin: 0; }
+
+  .next { background: var(--color-surface); }
+  .next-link {
+    display: grid;
+    gap: var(--space-4);
+    padding-block: var(--space-11);
+    text-decoration: none;
+  }
+  .next-title { max-width: 20ch; }
+  .next-link .arrow { display: inline-block; transition: transform var(--duration-base) var(--ease-out); }
+  .next-link:hover .next-title { color: var(--color-secondary); }
+  .next-link:hover .arrow { transform: translateX(8px); }
+
+  .progress {
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 3px;
+    z-index: 60;
+    pointer-events: none;
+  }
+  .progress span {
+    display: block;
+    height: 100%;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+  }
+
+  @media (min-width: 40rem) {
+    .case-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
+  }
+
+  @media (min-width: 64rem) {
+    .toc-bar { display: none; }
+    .case-layout { padding-top: var(--block-gap); }
+    .prose :global(h2) { scroll-margin-top: calc(var(--header-height) + var(--space-6)); }
+    .case-hero { padding-top: var(--space-10); padding-bottom: var(--space-10); }
+    .case-meta { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .case-layout {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 8fr) minmax(0, 1fr);
+      gap: var(--grid-gap);
+    }
+    .toc {
+      display: grid;
+      gap: var(--space-4);
+      align-content: start;
+      position: sticky;
+      top: calc(var(--header-height) + var(--space-6));
+      align-self: start;
+    }
+    .toc ol { display: grid; gap: var(--space-1); padding: 0; }
+    .toc a {
+      display: flex;
+      gap: var(--space-3);
+      align-items: baseline;
+      padding-block: var(--space-2);
+      font-size: var(--fs-small);
+      line-height: var(--lh-small);
+      text-decoration: none;
+      color: var(--color-text-muted);
+      transition: color var(--duration-fast) var(--ease-out);
+    }
+    .toc a:hover { color: var(--color-text); }
+    .toc a[aria-current='true'] { color: var(--color-text); font-weight: var(--weight-semibold); }
+    .toc a[aria-current='true'] .toc-num { color: var(--color-secondary); }
+    .toc-num { font-variant-numeric: tabular-nums; font-weight: var(--weight-semibold); color: var(--color-text-muted); min-width: 1.5em; }
+  }
+</style>
