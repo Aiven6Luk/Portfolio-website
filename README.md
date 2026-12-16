@@ -40,5 +40,6 @@ Hosting: **Cloudflare Workers** ze statycznymi plikami (darmowy plan, własna do
 2. Build command: `npm run build`, Deploy command: `npx wrangler deploy` (wartości domyślne). Wersja Node z `.nvmrc`.
 3. Po pierwszym deployu: Settings → Domains & Routes → dodaj swoją domenę i ustaw ją w `site` w `astro.config.mjs`, żeby sitemap, canonical i robots.txt miały dobre adresy.
 4. Produkcja buduje się z gałęzi ustawionej w Settings → Build (docelowo `main`).
+5. Premiera: w `src/layouts/Base.astro` zmień `indexable` na `true`, żeby zdjąć noindex.
 
 Alternatywy działające tak samo: Netlify, Vercel (plan Hobby jest tylko do użytku niekomercyjnego, a portfolio się w nim mieści).
