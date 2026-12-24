@@ -1,9 +1,11 @@
 ---
 // Rozwiązanie jako seria zmian: co było źle → co zmieniłem → ekran.
+import type { ImageMetadata } from 'astro';
 import Cover from '../Cover.astro';
+import Shot from './Shot.astro';
 import { getLangFromUrl, useTranslations } from '../../i18n/ui';
-interface Props { title: string; before: string; after: string; cover?: 'canvas' | 'tokens' | 'ai' | 'mobile' }
-const { title, before, after, cover = 'canvas' } = Astro.props;
+interface Props { title: string; before: string; after: string; cover?: 'canvas' | 'tokens' | 'ai' | 'mobile'; src?: ImageMetadata; alt?: string }
+const { title, before, after, cover = 'canvas', src, alt = '' } = Astro.props;
 const t = useTranslations(getLangFromUrl(Astro.url));
 ---
 <section class="change" data-reveal>
@@ -12,7 +14,9 @@ const t = useTranslations(getLangFromUrl(Astro.url));
     <div class="change-col"><p class="t-label t-muted">{t('change.before')}</p><p>{before}</p></div>
     <div class="change-col is-after"><p class="t-label">{t('change.after')}</p><p>{after}</p></div>
   </div>
-  <div class="change-media"><Cover variant={cover} label={`${title}: ekran po zmianie (placeholder)`} /></div>
+  {src
+    ? <Shot src={src} alt={alt} />
+    : <div class="change-media"><Cover variant={cover} label={`${title}: ekran po zmianie (placeholder)`} /></div>}
 </section>
 <style>
   .change { display: grid; gap: var(--space-5); margin-block: var(--space-9); }

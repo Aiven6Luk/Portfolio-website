@@ -1,10 +1,12 @@
 ---
+import type { ImageMetadata } from 'astro';
 import Cover from '../Cover.astro';
-interface Props { caption: string; cover?: 'canvas' | 'tokens' | 'ai' | 'mobile' }
-const { caption, cover = 'canvas' } = Astro.props;
+import Shot from './Shot.astro';
+interface Props { caption: string; src?: ImageMetadata; alt?: string; cover?: 'canvas' | 'tokens' | 'ai' | 'mobile' }
+const { caption, src, alt = '', cover = 'canvas' } = Astro.props;
 ---
 <figure class="fig" data-reveal>
-  <div class="fig-media"><Cover variant={cover} label={caption} /></div>
+  {src ? <Shot src={src} alt={alt} /> : <div class="fig-media"><Cover variant={cover} label={caption} /></div>}
   <figcaption class="t-small t-muted">{caption}</figcaption>
 </figure>
 <style>

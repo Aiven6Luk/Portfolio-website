@@ -1,0 +1,25 @@
+---
+// Dwa ekrany obok siebie: przed i po, jasny i ciemny.
+import type { ImageMetadata } from 'astro';
+import Shot from './Shot.astro';
+interface Item { src: ImageMetadata; alt: string; label: string }
+interface Props { items: [Item, Item]; caption: string }
+const { items, caption } = Astro.props;
+---
+<figure class="compare" data-reveal>
+  <div class="compare-grid">
+    {items.map((i) => (
+      <div class="compare-item">
+        <p class="t-label">{i.label}</p>
+        <Shot src={i.src} alt={i.alt} sizes="(min-width: 75rem) 24rem, (min-width: 40rem) 50vw, 100vw" />
+      </div>
+    ))}
+  </div>
+  <figcaption class="t-small t-muted">{caption}</figcaption>
+</figure>
+<style>
+  .compare { display: grid; gap: var(--space-4); margin-block: var(--space-9); }
+  .compare-grid { display: grid; gap: var(--space-5); align-items: start; }
+  .compare-item { display: grid; gap: var(--space-3); min-width: 0; }
+  @media (min-width: 40rem) { .compare-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--grid-gap); } }
+</style>

@@ -1,0 +1,13 @@
+---
+// Nagranie ekranu. Bez autoodtwarzania: startuje dopiero po kliknięciu (WCAG 2.2.2, transfer na telefonie).
+interface Props { src: string; poster: string; caption: string; width: number; height: number }
+const { src, poster, caption, width, height } = Astro.props;
+---
+<figure class="clip" data-reveal>
+  <video src={src} poster={poster} width={width} height={height} controls muted playsinline preload="none" aria-label={caption}></video>
+  <figcaption class="t-small t-muted">{caption}</figcaption>
+</figure>
+<style>
+  .clip { display: grid; gap: var(--space-3); margin-block: var(--space-9); }
+  .clip video { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); background: var(--color-ink); }
+</style>

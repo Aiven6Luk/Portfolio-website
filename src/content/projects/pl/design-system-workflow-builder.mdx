@@ -1,0 +1,198 @@
+---
+title: "Design system, który klient przebiera za swój"
+order: 1
+summary: "Workflow Builder to edytor, który firmy wbudowują we własny produkt. Porządkowałem jego design system tak, żeby projektant, deweloper i AI czytali go tak samo."
+tldr:
+  - "Edytor musi wyglądać jak produkt klienta, a biblioteka komponentów rosła szybciej, niż dało się ją utrzymać. Sama krawędź łącząca dwa bloki miała 320 wariantów."
+  - "Byłem product designerem w zespole design systemu. Upraszczałem komponenty, dokładałem brakujące i przygotowałem szablon demo, który pokazuje przebranie edytora za inną markę."
+  - "Krawędź ma dziś 9 wariantów, po jednym na stan, a szablon demo zmienia markę samymi tokenami, bez ruszania komponentów."
+role: "Product Designer, design system"
+year: "2026"
+duration: "Od kwietnia 2026, najintensywniej październik–grudzień"
+team:
+  - { role: "Product Designer", me: true }
+  - { role: "Właścicielka design systemu" }
+  - { role: "Lead Product Engineer" }
+  - { role: "Deweloperzy i designerzy Synergy Codes" }
+tools: ["Figma Variables", "Claude Code", "GitHub", "ClickUp"]
+tags: ["Design system", "White-label", "AI"]
+cover: tokens
+coverImage: ../../../assets/projects/workflow-builder/motyw-nocny.webp
+coverAlt: "Workflow Builder w ciemnym motywie fikcyjnej marki Pulsewave: biblioteka bloków po lewej, workflow kampanii na canvasie"
+links:
+  - { label: "workflowbuilder.io", href: "https://www.workflowbuilder.io/" }
+  - { label: "Demo AI Studio", href: "https://aistudio.workflowbuilder.io/" }
+draft: true
+---
+import Decision from '../../../components/case/Decision.astro';
+import AiBox from '../../../components/case/AiBox.astro';
+import Metrics from '../../../components/case/Metrics.astro';
+import Change from '../../../components/case/Change.astro';
+import Split from '../../../components/case/Split.astro';
+import Figure from '../../../components/case/Figure.astro';
+import Compare from '../../../components/case/Compare.astro';
+import Contribution from '../../../components/case/Contribution.astro';
+import edytor from '../../../assets/projects/workflow-builder/edytor.webp';
+import przed from '../../../assets/projects/workflow-builder/krawedzie-przed.webp';
+import po from '../../../assets/projects/workflow-builder/krawedzie-po.webp';
+import instrukcja from '../../../assets/projects/workflow-builder/instrukcja-prowadzenia.webp';
+import statusy from '../../../assets/projects/workflow-builder/statusy.webp';
+import okno from '../../../assets/projects/workflow-builder/okno-powitalne.webp';
+import kafel from '../../../assets/projects/workflow-builder/kafel-stany.webp';
+import menu from '../../../assets/projects/workflow-builder/menu-porzadkowania.webp';
+import lista from '../../../assets/projects/workflow-builder/lista-bledow.webp';
+import listaTest from '../../../assets/projects/workflow-builder/lista-bledow-test.webp';
+import jasny from '../../../assets/projects/workflow-builder/motyw-jasny.webp';
+import nocny from '../../../assets/projects/workflow-builder/motyw-nocny.webp';
+
+## Kontekst i ograniczenia
+
+Workflow Builder to produkt firmy, w której pracuję, Synergy Codes. Użytkownik układa proces z bloków na canvasie, a firmy wbudowują ten edytor we własne aplikacje. Kod jest otwarty, na licencji Apache 2.0.
+
+Design system jest tu częścią produktu. Klient dostaje tokeny i komponenty, podmienia markę i ma edytor, który wygląda jak jego. Dlatego każda nasza decyzja musi zadziałać także u kogoś, kogo nie znamy.
+
+Kiedy dołączyłem, druga wersja systemu była już w budowie. [DO WERYFIKACJI: mój udział w przebudowie, kwiecień–czerwiec 2026]
+
+<Figure src={edytor} alt="Edytor Workflow Builder: biblioteka bloków po lewej i workflow z siedmiu połączonych bloków na canvasie" caption="Edytor, od którego zaczynałem. Na nim zrobiłem dziewięć krótkich audytów UX." />
+
+## Co było moje, a co zespołu
+
+<Contribution
+  mine={[
+    "Dziewięć audytów UX edytora: problem i propozycja rozwiązania",
+    "Uproszczenie krawędzi: propozycja, zmiana w bibliotece i dokumentacja",
+    "Okno powitalne i lista błędów przed uruchomieniem jako nowe komponenty",
+    "Wariant nagłówka edytora z przyciskiem do porządkowania diagramu",
+    "Stała szerokość przycisków z samą ikoną",
+    "Szablon demo dla branży marketingowej: scenariusz, marka, poprawki w kodzie",
+  ]}
+  team={[
+    "Architektura tokenów i migracja do wersji 2.0",
+    "Ostateczna akceptacja zmian w bibliotece",
+    "Eksport tokenów i wdrożenie w kodzie",
+    "Zestaw skilli AI do pracy z biblioteką, do którego dokładałem aktualizacje",
+  ]}
+/>
+
+## Problem i dlaczego był ważny
+
+Równolegle z biblioteką powstawał prototyp kolejnej wersji produktu i szedł szybciej niż ona. Pojawiały się w nim elementy, których w systemie nie było. Deweloper miał wtedy dwa źródła i musiał zgadywać, które jest prawdziwe.
+
+<Split
+  leftTitle="W bibliotece"
+  left={[
+    "320 wariantów krawędzi: każdy kształt razy każdy stan razy każde zakończenie",
+    "Brak stanów przebiegu: czeka, w toku, zakończone",
+    "Okno powitalne w ogóle nie było komponentem",
+  ]}
+  rightTitle="W edytorze"
+  right={[
+    "Panel właściwości stale zajmował 25–30% ekranu 13 cali",
+    "Porty bloku decyzji wyglądały jak zaznaczone",
+    "Techniczne nazwy, których użytkownik biznesowy nie zna",
+  ]}
+/>
+
+## Proces i decyzje
+
+Zacząłem od edytora, nie od biblioteki. Przeszedłem go jak ktoś, kto buduje pierwszy workflow, i opisałem dziewięć miejsc, w których się zatrzymałem. Potem przyszła pora na komponenty.
+
+<Decision
+  title="Czy biblioteka ma pokazywać każdy kształt krawędzi?"
+  considered="Dołożyć stany przebiegu do istniejącego zestawu. Tak zrobiłem najpierw, ale zestaw tylko urósł."
+  chosen="Jeden wariant na stan, razem dziewięć. Kształt to rysunek, który projektant obraca, odbija i rozciąga."
+  rejected="ścieżkę w produkcie i tak rysuje silnik diagramu. Utrzymywaliśmy ręcznie coś, czego kod nigdy nie użył."
+/>
+
+<Compare
+  items={[
+    { src: przed, alt: "Zestaw 320 wariantów krawędzi ułożonych w gęstą siatkę kształtów i stanów", label: "Było: 320 wariantów" },
+    { src: po, alt: "Dziewięć wariantów krawędzi z podpisami stanów, od Default po Out of run", label: "Jest: 9 wariantów" },
+  ]}
+  caption="Ten sam komponent przed uproszczeniem i po nim. Kontrast linii podbity na potrzeby zrzutu, w bibliotece mają 1 px."
+/>
+
+Przy okazji wyleciał stan błędu na krawędzi. Kiedy krok się nie uda, błąd pokazuje blok, a nie linia, która do niego prowadzi. Zanim usunąłem token, sprawdziłem, czy nic w bibliotece go nie używa.
+
+<Figure src={statusy} alt="Bloki w różnych stanach przebiegu: w toku, brak sygnału, ponawianie, zakończony, niekompletny, błąd, oczekiwanie na człowieka" caption="Status przebiegu siedzi na bloku. Krawędź tylko go wspiera kolorem. Zestaw statusów to praca zespołu." />
+
+<Decision
+  title="Prototyp i biblioteka się różnią. Kto ma rację?"
+  considered="Zmienić Figmę tak, żeby pasowała do prototypu, który wszyscy już widzieli."
+  chosen="Wygrywa design system. Okno powitalne zbudowałem z istniejących części, a prototyp został do niego dopasowany."
+  rejected="deweloperzy pracują na ramkach z Figmy. Dwa wyglądy tego samego okna to pewny powrót tematu przy wdrożeniu."
+/>
+
+## Rola AI w procesie
+
+<AiBox
+  tool="Claude i Claude Code połączone z Figmą"
+  usedFor="Spis wszystkich typów krawędzi z kodu prototypu. Seryjna zmiana w bibliotece: około 500 wariantów przycisku i 440 ikon."
+  gave="Przy takiej liczbie wariantów ręczna poprawka to długie, nudne klikanie i pewne pomyłki. Mogłem zająć się regułą, a nie jej przepisywaniem. [DO UZUPEŁNIENIA: ile czasu zajęło mi to z AI]"
+  failed="Samo z siebie potrafi zgadywać to, czego nie wie. Dlatego po każdej zmianie odczytywałem stan z pliku i pilnowałem dwóch zasad: tylko istniejące tokeny i żadnego odtwarzania rzeczy, które usunąłem. [DO WERYFIKACJI: konkretny przykład wpadki]"
+/>
+
+Drugi wątek z AI jest ciekawszy. Skoro z biblioteki korzystają też agenci, do dokumentacji krawędzi dopisałem instrukcję prowadzenia linii, którą można wkleić jako prompt. Są w niej konkretne odstępy między kolumnami, promień zgięcia i zasada, że linia nigdy nie przecina bloku.
+
+<Figure src={instrukcja} alt="Karta dokumentacji: pięć sposobów dopasowania kształtu krawędzi i przykładowy diagram zamówienia z rozgałęzieniem" caption="Dokumentacja krawędzi dla dwóch odbiorców: projektanta i agenta AI." />
+
+## Rozwiązanie
+
+<Change
+  title="Okno powitalne: wybierasz szablon, a nie czytasz"
+  before="Okna nie było w bibliotece, a prototyp miał własną, rozjechaną wersję."
+  after="Jeden komponent z kaflami szablonów. Polecany jest pierwszy, pusty canvas ostatni. Usunąłem przycisk powrotu do bieżącej pracy, bo zamknięcie okna robi to samo."
+  src={okno}
+  alt="Okno Welcome to AI Studio z siedmioma kaflami: sześć szablonów i pusty canvas"
+/>
+
+<Figure src={kafel} alt="Kafel szablonu w stanach Default, Hover, Pressed i Focus, w trzech odmianach" caption="Kafel szablonu we wszystkich stanach, razem z fokusem dla klawiatury." />
+
+<Change
+  title="Lista błędów, która mówi, gdzie kliknąć"
+  before="Workflow mógł mieć kilka problemów naraz: w ustawieniach bloków i w połączeniach między nimi."
+  after="Przed uruchomieniem widzisz listę w dwóch rundach. Najpierw bloki, potem połączenia. Każdy wiersz mówi, co jest nie tak, i ma przycisk, który pokazuje miejsce."
+  src={lista}
+  alt="Okno Before you run, 1 thing to fix: komunikat, że wyjście escalated prowadzi donikąd, i przycisk Show"
+/>
+
+<Figure src={listaTest} alt="Lista błędów z długimi nazwami w jasnym motywie i z polskimi tekstami w wąskim ciemnym panelu" caption="Test na złych danych: długie nazwy, polskie teksty, wąski panel i ciemny motyw." />
+
+<Change
+  title="Porządkowanie diagramu w jednym przycisku"
+  before="Układanie diagramu było podzielone na dwa techniczne kroki, choć użytkownik chce po prostu posprzątać."
+  after="Główna część przycisku porządkuje od razu, a strzałka otwiera wybór kierunku. To jedyny element nagłówka, którego w systemie brakowało, więc dostał osobną adnotację dla deweloperów."
+  src={menu}
+  alt="Rozwinięte menu przycisku: Clean up diagram, Arrange horizontally zaznaczone, Arrange vertically i przełącznik jasnego motywu"
+/>
+
+### Sprawdzian: przebrać edytor za inną markę
+
+Wymyśliłem Pulsewave, platformę do wysyłki kampanii. Sklep odzyskuje przez nią klientów, AI proponuje rabat, a większe wyjątki zatwierdza człowiek. Cała zmiana wyglądu przeszła przez tokeny, bez dotykania komponentów.
+
+<Compare
+  items={[
+    { src: jasny, alt: "Edytor w jasnym motywie Pulsewave z morskim akcentem", label: "Pulsewave, jasny" },
+    { src: nocny, alt: "Ten sam edytor w granatowym motywie z fioletowym przyciskiem Run", label: "Pulsewave Night" },
+  ]}
+  caption="Ten sam edytor i ten sam workflow. Zmieniły się tylko tokeny, logo i ikony."
+/>
+
+Na koniec wszedłem w kod demo i sam poprawiłem rzeczy, które zwykle lądują w kolejce u dewelopera: odstępy nagłówków paneli, położenie portów i to, że panel właściwości znika, gdy nic nie jest zaznaczone.
+
+## Rezultat i metryki
+
+<Metrics items={[
+  { value: "320 → 9", label: "Wariantów krawędzi", source: "Biblioteka Figmy, październik 2026" },
+  { value: "12 → 3", label: "Zakończeń krawędzi", source: "Biblioteka Figmy, październik 2026" },
+  { value: "9", label: "Audytów UX edytora", source: "Kwiecień 2026" },
+  { value: "[DO UZUPEŁNIENIA]", label: "Ile propozycji z audytów trafiło do produktu", source: "Do sprawdzenia z deweloperami" },
+]} />
+
+To liczby o porządku w bibliotece, nie o wyniku biznesowym. Szablon demo był używany w rozmowach sprzedażowych i kampaniach. [DO UZUPEŁNIENIA: efekt kampanii]
+
+## Czego się nauczyłem
+
+System ma opisywać to, co naprawdę renderuje kod. 320 wariantów wyglądało na dokładność, a było pracą, której nikt nie potrzebował.
+
+Następnym razem zacząłbym od pytania do dewelopera, co z tego komponentu w ogóle trafia do produktu. Najpierw dołożyłem do zestawu nowe stany, a dopiero potem go uprościłem. [DO WERYFIKACJI: czy tak to pamiętasz]

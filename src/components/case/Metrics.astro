@@ -4,7 +4,7 @@ interface Metric { value: string; label: string; source: string }
 interface Props { items: Metric[] }
 const { items } = Astro.props;
 ---
-<ul class="metrics" role="list" data-reveal>
+<ul class:list={['metrics', { 'is-pairs': items.length % 3 === 1 }]} role="list" data-reveal>
   {items.map((m) => (
     <li class="metric">
       <p class:list={['metric-value', { 'is-missing': m.value.startsWith('[') }]}>{m.value}</p>
@@ -47,5 +47,7 @@ const { items } = Astro.props;
   .metric-source { margin-top: var(--space-2); font-weight: var(--weight-regular); }
   @media (min-width: 40rem) {
     .metrics { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+    /* 4 karty: dwa rzędy po dwie zamiast samotnej karty w drugim rzędzie */
+    .metrics.is-pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>

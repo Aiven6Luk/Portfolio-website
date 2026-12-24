@@ -19,12 +19,12 @@ const ai = [
   {
     title: 'Interaktywny mockup w 2 dni',
     body: 'Research branży i konkurencji, design system i opis funkcji w jednym prototypie HTML gotowym do wdrożenia. Bez AI to byłaby praca na kilka tygodni.',
-    link: 'projekt-c',
+    link: 'szablony-ngdiagram',
   },
   {
     title: 'Projektuję w repozytorium, nie tylko w Figmie',
     body: 'Claude Code w VS Code, podpięte MCP z Figmy, Miro i ClickUpa. Design system żyje w kodzie, więc to, co projektuję, jest tym, co trafia do produktu.',
-    link: 'projekt-b',
+    link: 'design-system-workflow-builder',
   },
   {
     title: 'Własne skille do powtarzalnej pracy',
@@ -86,7 +86,9 @@ const path = [
           year={p.data.year}
           tags={p.data.tags}
           cover={p.data.cover}
+          coverImage={p.data.coverImage}
           sample={p.data.sample}
+          draft={p.data.draft}
           size={i < 2 ? 'large' : 'medium'}
           index={i < 2 ? 0 : i - 2}
         />
