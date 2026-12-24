@@ -1,0 +1,27 @@
+---
+// Rozmowa z klientem: potrzeba → odpowiedź w designie → co z tego wyszło.
+import { getLangFromUrl, useTranslations } from '../../i18n/ui';
+interface Row { need: string; answer: string; outcome: string }
+interface Props { rows: Row[] }
+const { rows } = Astro.props;
+const t = useTranslations(getLangFromUrl(Astro.url));
+---
+<ol class="dialog" role="list" data-reveal>
+  {rows.map((r) => (
+    <li>
+      <dl>
+        <div><dt class="t-label t-muted">{t('dialog.need')}</dt><dd>{r.need}</dd></div>
+        <div><dt class="t-label t-muted">{t('dialog.answer')}</dt><dd>{r.answer}</dd></div>
+        <div><dt class="t-label t-muted">{t('dialog.outcome')}</dt><dd>{r.outcome}</dd></div>
+      </dl>
+    </li>
+  ))}
+</ol>
+<style>
+  .dialog { display: grid; padding: 0; margin-block: var(--space-8); border-top: 1px solid var(--color-border); }
+  .dialog li { padding-block: var(--space-6); border-bottom: 1px solid var(--color-border); }
+  .dialog dl { display: grid; gap: var(--space-5); margin: 0; }
+  .dialog dl div { display: grid; gap: var(--space-2); align-content: start; }
+  .dialog dd { margin: 0; font-size: var(--fs-small); line-height: var(--lh-small); }
+  @media (min-width: 40rem) { .dialog dl { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gap); } }
+</style>

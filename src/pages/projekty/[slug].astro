@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Cover from '../../components/Cover.astro';
 import { useTranslations, localizePath } from '../../i18n/ui';
@@ -33,6 +34,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
         <span aria-hidden="true">←</span> {t('case.back')}
       </a>
       {d.sample && <p class="sample-note t-label rise">{t('sample')}</p>}
+      {d.draft && <p class="sample-note t-label rise">{t('draft')}</p>}
       <h1 class="t-h1 case-title rise" style="--rise-index:1">{d.title}</h1>
 
       <ol class="tldr rise" style="--rise-index:2" aria-label="TL;DR">
@@ -56,11 +58,19 @@ const pad = (n: number) => String(n).padStart(2, '0');
         <div><dt class="t-label t-muted">{t('case.duration')}</dt><dd>{d.duration}</dd></div>
         <div><dt class="t-label t-muted">{t('case.tools')}</dt><dd>{d.tools.join(', ')}</dd></div>
       </dl>
+
+      {d.links.length > 0 && (
+        <ul role="list" class="case-links rise" style="--rise-index:4" aria-label={t('case.links')}>
+          {d.links.map((l) => <li><a class="link" href={l.href} rel="noopener">{l.label} <span aria-hidden="true">↗</span></a></li>)}
+        </ul>
+      )}
     </header>
 
     <div class="container">
       <div class="case-cover rise" style={`--rise-index:4; view-transition-name: cover-${entry.id.replace(/^pl\//, '')}`}>
-        <Cover variant={d.cover} label={`${d.title}: główny widok (placeholder)`} />
+        {d.coverImage
+          ? <Image src={d.coverImage} alt={d.coverAlt} widths={[640, 1200, 1800, 2400]} sizes="(min-width: 75rem) 72rem, 100vw" loading="eager" />
+          : <Cover variant={d.cover} label={`${d.title}: główny widok (placeholder)`} />}
       </div>
     </div>
 
@@ -205,6 +215,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
     aspect-ratio: 16 / 10;
   }
 
+  .case-cover :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+  .case-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); padding: 0; }
+  .case-links a { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--target-min); }
+
   .case-layout {
     display: grid;
     gap: var(--space-8);
@@ -278,6 +292,16 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
   .prose > :global(p) { margin-bottom: var(--space-5); }
   .prose :global(h3) { margin: 0; }
+  /* Podrozdział pisany wprost w Markdownie (### ...) */
+  .prose > :global(h3) {
+    margin-top: var(--space-9);
+    margin-bottom: var(--space-4);
+    max-width: var(--measure);
+    font-size: var(--fs-h3);
+    line-height: var(--lh-h3);
+    letter-spacing: var(--tracking-tight);
+    font-weight: var(--weight-semibold);
+  }
 
   .next { background: var(--color-surface); }
   .next-link {

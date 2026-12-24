@@ -12,7 +12,9 @@ Strona portfolio product designera. Astro (statyczny eksport), czysty CSS na tok
 | Teksty interfejsu PL/EN | `src/i18n/ui.ts` |
 | Strona główna | `src/pages/index.astro` |
 | Szablon case study | `src/pages/projekty/[slug].astro` |
-| Komponenty case'a (Decyzja, AI, Metryki, Zmiana…) | `src/components/case/` |
+| Komponenty case'a (Decyzja, AI, Metryki, Zmiana, Moje/Zespół, Porównanie, Nagranie…) | `src/components/case/` |
+| Ekrany w case'ach | `src/assets/projects/<case>/` |
+| Nagrania ekranu | `public/video/` |
 | Zdjęcie | `src/assets/lukasz.jpg` |
 | CV (PDF) | `public/cv/lukasz-iwaniec-cv.pdf` (do dodania) |
 
@@ -30,6 +32,8 @@ npm run build:preview  # kopia z linkami względnymi do preview/ (np. do otwarci
 - Kolory tylko z tokenów. Kontrasty są policzone w komentarzach w `tokens.css` (WCAG AA).
 - `#FF4B33` (akcent) nigdy na drobny tekst: do tego jest `#EC250A` (secondary). Uwaga: #EC250A ma 4.34:1 na białym, więc drobny tekst w nim nie spełnia AA (4.5). Gdyby to miało się zmienić, najbliższy odcień w AA to `#D72209`.
 - Treść jest widoczna bez JS. Animacje wyłączają się przy `prefers-reduced-motion`.
+- `draft: true` w case'ie pokazuje dopisek „Wersja robocza”. Usuń go, gdy znikną wszystkie `[DO WERYFIKACJI]` i `[DO UZUPEŁNIENIA]`.
+- Materiały objęte poufnością nie trafiają do repo ani na stronę bez zgody firmy lub klienta.
 - Brak metryki = `[DO UZUPEŁNIENIA]`, nigdy zmyślona liczba.
 
 ## Publikacja (darmowy hosting)
