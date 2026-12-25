@@ -1,0 +1,120 @@
+---
+// Powiększenie grafiki na tej samej karcie. Obsługuje każdy link z data-zoom.
+// Zamyka: kliknięcie gdziekolwiek, Esc, przycisk. Natywny <dialog> pilnuje fokusu i blokuje tło.
+// Bez JavaScriptu (i z Ctrl/Cmd) link po prostu otwiera plik z grafiką.
+import { getLangFromUrl, useTranslations } from '../../i18n/ui';
+const t = useTranslations(getLangFromUrl(Astro.url));
+---
+<dialog class="lightbox" data-lightbox aria-label={t('figure.preview')}>
+  <button class="lightbox-close" type="button" aria-label={t('figure.close')}>
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+  </button>
+  <img class="lightbox-img" alt="" draggable="false" />
+</dialog>
+
+<script>
+  const box = document.querySelector<HTMLDialogElement>('[data-lightbox]');
+  const img = box?.querySelector<HTMLImageElement>('.lightbox-img');
+  let trigger: HTMLAnchorElement | null = null;
+
+  if (box && img) {
+    document.querySelectorAll<HTMLAnchorElement>('a[data-zoom]').forEach((a) => {
+      a.setAttribute('aria-haspopup', 'dialog');
+      a.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        trigger = a;
+        const thumb = a.querySelector('img');
+        const { width = '1600', height = '1000' } = a.dataset;
+        img.alt = thumb?.alt ?? '';
+        img.style.setProperty('--w', width);
+        img.style.setProperty('--ratio', String(Number(width) / Number(height)));
+        // Od razu pokazujemy miniaturę, a pełny plik podmieniamy, gdy się wczyta.
+        img.src = thumb?.currentSrc || a.href;
+        const full = new Image();
+        full.onload = () => { if (trigger === a) img.src = a.href; };
+        full.src = a.href;
+        // Strona nie przeskakuje, gdy na desktopie znika pasek przewijania.
+        const root = document.documentElement;
+        root.style.setProperty('--scrollbar', `${window.innerWidth - root.clientWidth}px`);
+        box.showModal();
+        // Telefon: grafika jest szersza niż ekran, więc zaczynamy od miejsca, w które ktoś stuknął.
+        const r = a.getBoundingClientRect();
+        const x = e.detail > 0 ? (e.clientX - r.left) / r.width : 0;
+        box.scrollLeft = x * box.scrollWidth - box.clientWidth / 2;
+      });
+    });
+    box.addEventListener('click', () => box.close());
+    box.addEventListener('close', () => trigger?.focus({ preventScroll: true }));
+  }
+</script>
+
+<style>
+  .lightbox {
+    --pad: clamp(var(--space-4), 4vw, var(--space-8));
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: calc(var(--pad) + var(--safe-top)) calc(var(--pad) + var(--safe-right)) calc(var(--pad) + var(--safe-bottom)) calc(var(--pad) + var(--safe-left));
+    border: 0;
+    background: rgb(10 10 10 / 0.95);
+    overflow: auto;
+    overscroll-behavior: contain;
+    cursor: zoom-out;
+    opacity: 0;
+    transition: opacity var(--duration-base) var(--ease-out), overlay var(--duration-base) allow-discrete, display var(--duration-base) allow-discrete;
+  }
+  .lightbox[open] { display: flex; opacity: 1; }
+  .lightbox::backdrop { background: transparent; }
+
+  .lightbox-img {
+    --fit: min(100vw - 2 * var(--pad), (100dvh - 2 * var(--pad)) * var(--ratio));
+    flex: none;
+    width: min(var(--w) * 1px, var(--fit));
+    max-width: none;
+    height: auto;
+    aspect-ratio: var(--ratio);
+    margin: auto;
+    border-radius: var(--radius-md);
+    transform: scale(0.97);
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+  .lightbox[open] .lightbox-img { transform: none; }
+
+  /* Telefon w pionie: dopasowanie do ekranu nic by nie powiększyło, więc grafika jest większa i przesuwa się ją palcem. */
+  @media (max-width: 39.99rem) and (orientation: portrait) {
+    .lightbox-img { width: min(var(--w) * 1px, max(var(--fit), 60dvh * var(--ratio))); }
+  }
+
+  .lightbox-close {
+    position: fixed;
+    z-index: 1;
+    top: calc(var(--space-3) + var(--safe-top));
+    right: calc(var(--space-3) + var(--safe-right));
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+  .lightbox-close:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+
+  @starting-style {
+    .lightbox[open] { opacity: 0; }
+    .lightbox[open] .lightbox-img { transform: scale(0.97); }
+  }
+  :global(html:has(.lightbox[open])) { overflow: hidden; padding-right: var(--scrollbar, 0px); }
+  @media (prefers-reduced-motion: reduce) {
+    .lightbox, .lightbox-img { transition: none; }
+    .lightbox-img { transform: none; }
+  }
+</style>
