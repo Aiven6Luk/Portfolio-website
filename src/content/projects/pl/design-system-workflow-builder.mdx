@@ -1,17 +1,17 @@
 ---
 title: "Design system, który klient przebiera za swój"
 order: 1
-summary: "Workflow Builder to edytor, który firmy wbudowują we własny produkt. Porządkowałem jego design system tak, żeby projektant, deweloper i AI czytali go tak samo."
+summary: "Workflow Builder to edytor, który firmy wbudowują we własny produkt. Współtworzyłem jego design system od początku i dbałem o to, żeby projektant, deweloper i AI czytali go tak samo."
 tldr:
   - "Edytor musi wyglądać jak produkt klienta, a biblioteka komponentów rosła szybciej, niż dało się ją utrzymać. Sama krawędź łącząca dwa bloki miała 320 wariantów."
-  - "Byłem product designerem w zespole design systemu. Upraszczałem komponenty, dokładałem brakujące i przygotowałem szablon demo, który pokazuje przebranie edytora za inną markę."
+  - "Byłem przy początkach design systemu w 2025, a w 2026 rozwijałem go na równi z drugą osobą od designu. Upraszczałem komponenty, dokładałem brakujące i zrobiłem szablon demo dla fikcyjnej marki."
   - "Krawędź ma dziś 9 wariantów, po jednym na stan, a szablon demo zmienia markę samymi tokenami, bez ruszania komponentów."
-role: "Product Designer, design system"
-year: "2026"
-duration: "Od kwietnia 2026, najintensywniej październik–grudzień"
+role: "Product Designer, współtwórca design systemu"
+year: "2025–2026"
+duration: "Początki w 2025, powrót w kwietniu 2026, najintensywniej październik–grudzień"
 team:
   - { role: "Product Designer", me: true }
-  - { role: "Właścicielka design systemu" }
+  - { role: "Product Designer, na równi ze mną" }
   - { role: "Lead Product Engineer" }
   - { role: "Deweloperzy i designerzy Synergy Codes" }
 tools: ["Figma Variables", "Claude Code", "GitHub", "ClickUp"]
@@ -51,11 +51,15 @@ Workflow Builder to produkt firmy, w której pracuję, Synergy Codes. Użytkowni
 
 Design system jest tu częścią produktu. Klient dostaje tokeny i komponenty, podmienia markę i ma edytor, który wygląda jak jego. Dlatego każda nasza decyzja musi zadziałać także u kogoś, kogo nie znamy.
 
-Kiedy dołączyłem, druga wersja systemu była już w budowie. [DO WERYFIKACJI: mój udział w przebudowie, kwiecień–czerwiec 2026]
+Pracowałem przy nim dwa razy. W 2025 współtworzyłem początki: pierwszą wersję opartą na tokenach, z trybem jasnym i ciemnym. [DO UZUPEŁNIENIA: które komponenty z tamtego czasu są moje] Potem wspierałem warsztat z klientem, który budował na edytorze własny produkt. [DO UZUPEŁNIENIA: temat warsztatu i co z niego wynikło]
 
-<Figure src={edytor} alt="Edytor Workflow Builder: biblioteka bloków po lewej i workflow z siedmiu połączonych bloków na canvasie" caption="Edytor, od którego zaczynałem. Na nim zrobiłem dziewięć krótkich audytów UX." />
+Wiosną 2026 wróciłem i do końca roku rozwijałem wersję 2.0 oraz prototyp kolejnej. Ten case jest głównie o tym drugim etapie.
+
+<Figure src={edytor} alt="Edytor Workflow Builder: biblioteka bloków po lewej i workflow z siedmiu połączonych bloków na canvasie" caption="Edytor, do którego wróciłem w 2026. Zacząłem od dziewięciu krótkich audytów UX." />
 
 ## Co było moje, a co zespołu
+
+Wersję 2.0 rozwijaliśmy we dwie osoby od designu, na równi. Razem ocenialiśmy, czy element jest w ogóle potrzebny, i razem akceptowaliśmy zmiany w bibliotece. Pod „Moje” są rzeczy, które prowadziłem sam.
 
 <Contribution
   mine={[
@@ -67,9 +71,9 @@ Kiedy dołączyłem, druga wersja systemu była już w budowie. [DO WERYFIKACJI:
     "Szablon demo dla branży marketingowej: scenariusz, marka, poprawki w kodzie",
   ]}
   team={[
-    "Architektura tokenów i migracja do wersji 2.0",
-    "Ostateczna akceptacja zmian w bibliotece",
-    "Eksport tokenów i wdrożenie w kodzie",
+    "Migracja tokenów do wersji 2.0 w kodzie",
+    "Przegląd produktowy zmian w bibliotece",
+    "Wdrożenie komponentów w kodzie",
     "Zestaw skilli AI do pracy z biblioteką, do którego dokładałem aktualizacje",
   ]}
 />
@@ -95,7 +99,7 @@ Równolegle z biblioteką powstawał prototyp kolejnej wersji produktu i szedł 
 
 ## Proces i decyzje
 
-Zacząłem od edytora, nie od biblioteki. Przeszedłem go jak ktoś, kto buduje pierwszy workflow, i opisałem dziewięć miejsc, w których się zatrzymałem. Potem przyszła pora na komponenty.
+Po powrocie zacząłem od edytora, nie od biblioteki. Przeszedłem go jak ktoś, kto buduje pierwszy workflow, i opisałem dziewięć miejsc, w których się zatrzymałem. Potem przyszła pora na komponenty.
 
 <Decision
   title="Czy biblioteka ma pokazywać każdy kształt krawędzi?"
@@ -122,6 +126,8 @@ Przy okazji wyleciał stan błędu na krawędzi. Kiedy krok się nie uda, błąd
   chosen="Wygrywa design system. Okno powitalne zbudowałem z istniejących części, a prototyp został do niego dopasowany."
   rejected="deweloperzy pracują na ramkach z Figmy. Dwa wyglądy tego samego okna to pewny powrót tematu przy wdrożeniu."
 />
+
+Nie każda analiza kończyła się nowym komponentem. Przy przyciskach Run i Stop wystarczyła reguła użycia. To też był temat rozmów z deweloperami: co warto wdrożyć, a co tylko powiększy bibliotekę.
 
 ## Rola AI w procesie
 
