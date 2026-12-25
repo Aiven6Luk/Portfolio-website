@@ -1,0 +1,20 @@
+---
+// Dwie kolumny problemów, np. techniczne vs doświadczenie użytkownika.
+interface Props { leftTitle: string; left: string[]; rightTitle: string; right: string[] }
+const { leftTitle, left, rightTitle, right } = Astro.props;
+---
+<div class="split" data-reveal>
+  {[[leftTitle, left], [rightTitle, right]].map(([title, items]) => (
+    <div class="split-col">
+      <p class="t-label">{title}</p>
+      <ul>{(items as string[]).map((i) => <li>{i}</li>)}</ul>
+    </div>
+  ))}
+</div>
+<style>
+  .split { display: grid; gap: var(--space-4); margin-block: var(--space-8); }
+  .split-col { padding: var(--space-6); border-radius: var(--radius-lg); background: var(--color-surface); display: grid; gap: var(--space-4); align-content: start; }
+  .split-col ul { margin: 0; padding-left: 1.1em; display: grid; gap: var(--space-3); font-size: var(--fs-small); line-height: var(--lh-small); }
+  .split-col li::marker { color: var(--color-accent); }
+  @media (min-width: 40rem) { .split { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

@@ -1,0 +1,18 @@
+---
+// Uczciwy podział: co zrobiłem ja, a co jest wynikiem pracy zespołu.
+import { getLangFromUrl, useTranslations } from '../../i18n/ui';
+interface Props { mine: string[]; team: string[] }
+const { mine, team } = Astro.props;
+const t = useTranslations(getLangFromUrl(Astro.url));
+---
+<div class="contribution" data-reveal>
+  <div class="col is-mine"><p class="t-label">{t('contribution.mine')}</p><ul>{mine.map((i) => <li>{i}</li>)}</ul></div>
+  <div class="col"><p class="t-label t-muted">{t('contribution.team')}</p><ul>{team.map((i) => <li>{i}</li>)}</ul></div>
+</div>
+<style>
+  .contribution { display: grid; gap: var(--space-6); margin-block: var(--space-8); }
+  .col { display: grid; gap: var(--space-4); align-content: start; padding-left: var(--space-5); border-left: 3px solid var(--color-border); }
+  .is-mine { border-left-color: var(--color-accent); }
+  .col ul { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-3); font-size: var(--fs-small); line-height: var(--lh-small); }
+  @media (min-width: 40rem) { .contribution { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--grid-gap); } }
+</style>

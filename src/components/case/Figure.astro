@@ -1,0 +1,15 @@
+---
+import type { ImageMetadata } from 'astro';
+import Cover from '../Cover.astro';
+import Shot from './Shot.astro';
+interface Props { caption: string; src?: ImageMetadata; alt?: string; cover?: 'canvas' | 'tokens' | 'ai' | 'mobile' }
+const { caption, src, alt = '', cover = 'canvas' } = Astro.props;
+---
+<figure class="fig" data-reveal>
+  {src ? <Shot src={src} alt={alt} /> : <div class="fig-media"><Cover variant={cover} label={caption} /></div>}
+  <figcaption class="t-small t-muted">{caption}</figcaption>
+</figure>
+<style>
+  .fig { display: grid; gap: var(--space-3); margin-block: var(--space-9); }
+  .fig-media { border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 16 / 10; }
+</style>

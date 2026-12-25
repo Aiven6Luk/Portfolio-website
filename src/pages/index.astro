@@ -1,0 +1,356 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { useTranslations } from '../i18n/ui';
+import photo from '../assets/lukasz.jpg';
+
+const lang = 'pl' as const;
+const t = useTranslations(lang);
+const projects = (await getCollection('projects', (p) => p.id.startsWith('pl/') && p.data.listed)).sort((a, b) => a.data.order - b.data.order);
+
+// TODO: podmienić na prawdziwe dane kontaktowe (nie wpisuję ich bez Twojej zgody).
+const email = 'lukaszmiwaniec@gmail.com';
+const linkedin = 'https://www.linkedin.com/in/%C5%82ukasz-iwaniec/';
+const cvHref = '/cv/lukasz-iwaniec-cv.pdf';
+
+const ai = [
+  {
+    title: 'Interaktywny mockup w 2 dni',
+    body: 'Research branży i konkurencji, design system i opis funkcji w jednym prototypie HTML gotowym do wdrożenia. Bez AI to byłaby praca na kilka tygodni.',
+    link: 'szablony-ngdiagram',
+  },
+  {
+    title: 'Projektuję w repozytorium, nie tylko w Figmie',
+    body: 'Claude Code w VS Code, podpięte MCP z Figmy, Miro i ClickUpa. Design system żyje w kodzie, więc to, co projektuję, jest tym, co trafia do produktu.',
+    link: 'design-system-workflow-builder',
+  },
+  {
+    title: 'Własne skille do powtarzalnej pracy',
+    body: 'Na przykład skill, który wybiera ekrany z projektów, robi z nich shoty na Dribbble z opisem pod SEO i od razu zakłada ticket.',
+    link: null,
+  },
+  {
+    title: 'Sprawdzam, zanim uwierzę',
+    body: 'Przy artykule o dostępności diagramów AI zmyślało statystyki. Od tamtej pory każdą liczbę weryfikuję w źródle, a do researchu z danymi używam Perplexity.',
+    link: null,
+  },
+];
+
+const path = [
+  { when: 'Wcześniej', what: 'Architektura wnętrz', note: 'Studia. Stąd nawyk myślenia o przestrzeni i o tym, jak ktoś się po niej porusza.' },
+  { when: 'Od 2016', what: 'Brand i graphic design', note: 'Identyfikacje, kampanie, strony www. Nauczyłem się, że wygląd musi coś komunikować.' },
+  { when: 'Prawie 5 lat', what: 'UX / Product Design', note: 'Złożone produkty B2B: diagramy, wizualizacja danych, czatboty, design system.' },
+];
+---
+
+<Base altLangPath="/en/">
+  <!-- HERO -->
+  <div class="hero-wrap">
+  <span class="glow hero-glow" aria-hidden="true"></span>
+  <section class="hero container" aria-labelledby="hero-title">
+    <p class="status t-label rise">
+      <span class="status-dot" aria-hidden="true"></span>
+      Product Designer · Wrocław lub zdalnie
+    </p>
+    <h1 id="hero-title" class="t-display hero-title rise" style="--rise-index:1">
+      Projektuję złożone produkty B2B tak, żeby dało się z&nbsp;nich korzystać bez <span class="sel">instrukcji<span class="sel-h" aria-hidden="true"></span><span class="sel-h" aria-hidden="true"></span><span class="sel-h" aria-hidden="true"></span><span class="sel-h" aria-hidden="true"></span></span>.
+    </h1>
+    <div class="hero-bottom rise" style="--rise-index:2">
+      <p class="t-lead hero-lead">
+        Edytory diagramów, narzędzie do projektowania sieci AV, design system white-label. Od kilku lat projektuję w kodzie, a AI jest stałą częścią mojego procesu.
+      </p>
+      <div class="hero-ctas">
+        <a class="btn btn--primary" href="#projekty">Zobacz projekty <span class="arrow" aria-hidden="true">↓</span></a>
+        <a class="btn btn--ghost" href={cvHref}>{t('nav.cv')}</a>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <!-- PROJEKTY -->
+  <section id="projekty" class="section projects container" aria-labelledby="projects-title">
+    <header class="section-head" data-reveal>
+      <p class="t-label eyebrow">{t('projects.eyebrow')}</p>
+      <h2 id="projects-title" class="t-h2">{t('projects.title')}</h2>
+    </header>
+    <div class="projects-grid">
+      {projects.map((p, i) => (
+        <ProjectCard
+          lang={lang}
+          slug={p.id.replace(/^pl\//, '')}
+          title={p.data.title}
+          summary={p.data.summary}
+          role={p.data.role}
+          year={p.data.year}
+          tags={p.data.tags}
+          cover={p.data.cover}
+          coverImage={p.data.coverImage}
+          sample={p.data.sample}
+          draft={p.data.draft}
+          size={i < 2 ? 'large' : 'medium'}
+          index={i < 2 ? 0 : i - 2}
+        />
+      ))}
+    </div>
+  </section>
+
+  <!-- AI -->
+  <section id="ai" class="band band--surface band--shaped" aria-labelledby="ai-title">
+    <span class="shape-quarter ai-shape" aria-hidden="true"></span>
+    <div class="container band-inner">
+      <header class="section-head" data-reveal>
+        <p class="t-label eyebrow">Jak pracuję z AI</p>
+        <h2 id="ai-title" class="t-h2">AI robi szkic. Decyzje zostają po mojej stronie.</h2>
+      </header>
+      <ul role="list" class="ai-grid">
+        {ai.map((item, i) => (
+          <li class="ai-item" data-reveal style={`--reveal-index:${i % 2}`}>
+            <h3 class="t-h3">{item.title}</h3>
+            <p>{item.body}</p>
+            {item.link && (
+              <a class="link t-small" href={`/projekty/${item.link}/`}>Zobacz w case study <span aria-hidden="true">→</span></a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- O MNIE -->
+  <section id="o-mnie" class="section about container" aria-labelledby="about-title">
+    <div class="about-photo" data-reveal>
+      <Image
+        src={photo}
+        alt="Łukasz Iwaniec, portret w czerni i bieli"
+        widths={[360, 560, 720, 1080]}
+        sizes="(min-width: 64rem) 34rem, (min-width: 40rem) 40vw, 100vw"
+        loading="lazy"
+      />
+    </div>
+    <header class="section-head about-head" data-reveal>
+      <p class="t-label eyebrow">{t('nav.about')}</p>
+      <h2 id="about-title" class="t-h2">Najbardziej kręcą mnie trudne przypadki.</h2>
+    </header>
+    <div class="about-copy" data-reveal>
+      <p class="t-lead">
+        Takie, w których nie da się skopiować gotowego wzorca i trzeba coś wymyślić. Lubię też moment, kiedy produkt już działa i można go dopracowywać.
+      </p>
+      <p>
+        Najczęściej pracuję z PM-em, deweloperami i klientem. Kiedyś w zespole był jeszcze analityk i tester, dziś tę część robię sam razem z deweloperem. Staram się myśleć nieszablonowo, ale nie wymyślam koła na nowo tam, gdzie nie trzeba.
+      </p>
+      <p class="sample-note t-label">Szkic tekstu do Twojej redakcji</p>
+    </div>
+    <ol role="list" class="path" data-reveal>
+      {path.map((p) => (
+        <li>
+          <span class="t-label t-muted">{p.when}</span>
+          <strong>{p.what}</strong>
+          <span class="t-small t-muted">{p.note}</span>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- KONTAKT -->
+  <section id="kontakt" class="band band--ink band--shaped" aria-labelledby="contact-title">
+    <span class="glow contact-glow" aria-hidden="true"></span>
+    <div class="container contact">
+      <p class="t-label eyebrow eyebrow--ink">{t('nav.contact')}</p>
+      <h2 id="contact-title" class="t-display contact-title" data-reveal>
+        Szukam roli Product Designera. Napisz do mnie.
+      </h2>
+      <div class="contact-row" data-reveal>
+        <a class="contact-email" href={`mailto:${email}`}>{email.split('@')[0]}@<wbr />{email.split('@')[1]}</a>
+        <button class="btn btn--primary" type="button" data-copy={email}>
+          <span data-copy-label>{t('contact.copy')}</span>
+        </button>
+      </div>
+      <ul role="list" class="contact-links" data-reveal>
+        <li><a href={linkedin} rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
+        <li><a href={cvHref}>{t('nav.cv')} <span aria-hidden="true">↓</span></a></li>
+      </ul>
+      <p class="t-small contact-note" role="status" aria-live="polite" data-copy-status></p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('[data-copy]');
+  const label = document.querySelector<HTMLElement>('[data-copy-label]');
+  const status = document.querySelector<HTMLElement>('[data-copy-status]');
+  btn?.addEventListener('click', async () => {
+    const value = btn.dataset.copy ?? '';
+    try {
+      await navigator.clipboard.writeText(value);
+      if (label) label.textContent = 'Skopiowano';
+      if (status) status.textContent = `Adres ${value} jest w schowku.`;
+      setTimeout(() => { if (label) label.textContent = 'Kopiuj adres'; }, 2000);
+    } catch {
+      if (status) status.textContent = `Skopiuj ręcznie: ${value}`;
+    }
+  });
+</script>
+
+<style>
+  /* HERO */
+  .hero {
+    display: grid;
+    gap: var(--space-8);
+    padding-top: var(--space-11);
+    padding-bottom: var(--section-gap);
+  }
+  .status { display: inline-flex; align-items: center; gap: var(--space-3); }
+  .status-dot {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+    background: var(--color-accent);
+    box-shadow: 0 0 0 4px rgb(255 75 51 / 0.18);
+  }
+  /* Pełna szerokość, przycięcie tylko w poziomie. Plama zaczyna zanikać, zanim dojdzie do nagłówka strony */
+  .hero-wrap { position: relative; isolation: isolate; overflow-x: clip; }
+  .hero-title { max-width: 14ch; }
+  /* Plama światła za nagłówkiem, przy prawej krawędzi, z dala od leadu */
+  .hero-glow { --glow-size: 28rem; top: 0; right: -12rem; }
+  @media (min-width: 64rem) { .hero-glow { --glow-size: 52rem; top: 0; right: -16rem; } }
+
+  /* Pasy z kształtami: przycinamy to, co wystaje */
+  .band--shaped { position: relative; overflow: clip; isolation: isolate; }
+  .band--shaped > .container { position: relative; z-index: 1; }
+  /* Ćwiartka koła w prawym górnym rogu sekcji AI, za nagłówkiem */
+  .ai-shape { --shape-size: 10rem; top: 0; right: 0; }
+  @media (min-width: 40rem) { .ai-shape { --shape-size: 16rem; } }
+  @media (min-width: 64rem) { .ai-shape { --shape-size: 22rem; } }
+  .contact-glow { --glow-size: 24rem; --glow-alpha: 0.22; right: -10rem; top: 50%; translate: 0 -50%; z-index: 0; }
+  @media (min-width: 64rem) { .contact-glow { --glow-size: 40rem; right: -12rem; } }
+  .hero-bottom { display: grid; gap: var(--space-8); }
+  .hero-lead { max-width: 36rem; }
+  /* Telefon: przyciski na całą szerokość, w zasięgu kciuka */
+  .hero-ctas { display: grid; gap: var(--space-3); }
+  .hero-ctas .btn { width: 100%; }
+
+  /* Nagłówki sekcji */
+  .section-head { display: grid; gap: var(--space-4); max-width: 56rem; }
+  .eyebrow { color: var(--color-secondary); }
+
+  /* PROJEKTY */
+  .projects { display: grid; gap: var(--block-gap); padding-top: 0; }
+  .projects-grid { display: grid; gap: var(--space-12) var(--grid-gap); }
+
+  /* PASY */
+  .band { padding-block: var(--section-gap); }
+  .band--surface { background: var(--color-surface); }
+  .band--ink { background: var(--color-ink); color: var(--color-on-ink); }
+  .band-inner { display: grid; gap: var(--block-gap); }
+
+  /* AI */
+  .ai-grid { display: grid; gap: var(--space-4); padding: 0; }
+  .ai-item {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+    padding: var(--space-6);
+    border-radius: var(--radius-xl);
+    background: var(--color-bg);
+  }
+  .ai-item p { font-size: var(--fs-body); }
+  .ai-item .link { width: fit-content; min-height: var(--target-min); display: inline-flex; align-items: center; }
+
+  /* O MNIE */
+  /* Telefon: zdjęcie, nagłówek, tekst, ścieżka jedno pod drugim */
+  .about {
+    display: grid;
+    gap: var(--space-8);
+    grid-template-areas: 'photo' 'head' 'copy' 'path';
+  }
+  .about-photo { grid-area: photo; border-radius: var(--radius-xl); overflow: hidden; background: var(--color-surface); align-self: start; }
+  .about-photo :global(img) { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+  .about-head { grid-area: head; }
+  .about-copy { grid-area: copy; display: grid; gap: var(--space-5); max-width: var(--measure); }
+  .path { grid-area: path; }
+  .path { display: grid; padding: 0; border-top: 1px solid var(--color-border); }
+  .path li {
+    display: grid;
+    gap: var(--space-1);
+    padding-block: var(--space-5);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .path strong { font-size: var(--fs-h3); line-height: var(--lh-h3); letter-spacing: var(--tracking-tight); font-weight: var(--weight-semibold); }
+
+  /* KONTAKT */
+  .contact { display: grid; gap: var(--space-8); }
+  .eyebrow--ink { color: var(--color-accent-on-ink); }
+  .contact-title { max-width: 14ch; }
+  .contact-row { display: grid; gap: var(--space-5); justify-items: start; }
+  /* Na telefonie mniejszy stopień, żeby adres mieścił się w jednej linii; awaryjnie łamie się po @ */
+  .contact-email {
+    font-size: var(--fs-lead);
+    line-height: var(--lh-lead);
+    font-weight: var(--weight-semibold);
+    color: var(--color-on-ink);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: var(--color-accent-on-ink);
+    overflow-wrap: break-word;
+  }
+  @media (min-width: 40rem) {
+    .contact-email { font-size: var(--fs-h3); line-height: var(--lh-h3); }
+  }
+  .contact-email:hover { color: var(--color-accent-on-ink); }
+  .contact-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); padding: 0; }
+  .contact-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--target-min);
+    color: var(--color-on-ink);
+    text-decoration: none;
+    font-weight: var(--weight-medium);
+  }
+  .contact-links a:hover { color: var(--color-accent-on-ink); }
+  .contact-note { color: var(--color-on-ink-muted); min-height: var(--lh-small); }
+  .band--ink :focus-visible { outline-color: var(--color-accent-on-ink); }
+
+  @media (min-width: 40rem) {
+    .hero { padding-top: var(--space-12); }
+    .hero-ctas { display: flex; flex-wrap: wrap; }
+    .hero-ctas .btn { width: auto; }
+    .contact-row { display: flex; flex-wrap: wrap; align-items: center; }
+    /* Tablet: zdjęcie obok nagłówka, tekst i ścieżka pod spodem na całą szerokość */
+    .about {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      grid-template-areas: 'photo head' 'copy copy' 'path path';
+      column-gap: var(--space-8);
+      row-gap: var(--space-9);
+      align-items: end;
+    }
+    .ai-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--grid-gap); }
+    .ai-item { padding: var(--space-8); }
+    .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .projects-grid > :global(.card--large) { grid-column: 1 / -1; }
+  }
+
+  @media (min-width: 64rem) {
+    .hero { padding-top: var(--space-13); gap: var(--space-10); }
+    .hero-bottom {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: end;
+      gap: var(--grid-gap);
+    }
+    .hero-ctas { justify-content: flex-end; }
+    .about {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      grid-template-areas: 'photo head' 'photo copy' 'photo path';
+      grid-template-rows: auto auto 1fr;
+      column-gap: var(--space-11);
+      row-gap: var(--space-8);
+      align-items: start;
+    }
+    .about-photo { grid-row: 1 / -1; position: sticky; top: calc(var(--header-height) + var(--space-6)); }
+    .path li { grid-template-columns: 9rem minmax(0, 1fr); column-gap: var(--space-6); }
+    .path li .t-label { grid-row: span 2; padding-top: var(--space-2); }
+  }
+</style>

@@ -1,0 +1,148 @@
+---
+title: "Edytory schematów dla branż, których musiałem się nauczyć"
+order: 2
+summary: "Trzy otwarte szablony edytorów: energetyka, elektronika i AV. Inżynier ma w kilka minut zobaczyć swoją branżę, a deweloper kod, od którego może zacząć."
+tldr:
+  - "Biblioteka do diagramów sama nie pokazuje, co da się z niej zbudować. Firma z branży technicznej chce zobaczyć swój schemat, a nie prostokąty połączone strzałkami."
+  - "Zrobiłem research i UX/UI szablonu dla energetyki, UX/UI szablonu dla elektroniki oraz przegląd i poprawki UX szablonu AV."
+  - "Wszystkie trzy są publiczne: mają demo w przeglądarce i kod na GitHubie."
+role: "Product Designer, research i UX/UI"
+year: "2026"
+duration: "Od marca 2026, około 5 tygodni na szablon energetyczny"
+team:
+  - { role: "Product Designer", me: true }
+  - { role: "Product Owner biblioteki" }
+  - { role: "Deweloperzy szablonów" }
+  - { role: "Marketing" }
+tools: ["Figma", "FigJam", "Claude", "HTML"]
+tags: ["Canvas", "Research z AI", "Open source"]
+coverImage: ../../../assets/projects/szablony-ngdiagram/circuit.webp
+coverAlt: "Edytor układów elektronicznych: biblioteka komponentów po lewej i schemat z układem NE555 na ciemnym canvasie"
+links:
+  - { label: "Demo: energetyka", href: "https://www.ngdiagram.dev/templates/single-line-diagram/" }
+  - { label: "Demo: elektronika", href: "https://www.ngdiagram.dev/templates/electric-circuit/" }
+  - { label: "Demo: AV", href: "https://www.ngdiagram.dev/templates/av/" }
+draft: true
+---
+import Decision from '../../../components/case/Decision.astro';
+import AiBox from '../../../components/case/AiBox.astro';
+import Metrics from '../../../components/case/Metrics.astro';
+import Split from '../../../components/case/Split.astro';
+import Figure from '../../../components/case/Figure.astro';
+import Clip from '../../../components/case/Clip.astro';
+import Contribution from '../../../components/case/Contribution.astro';
+import sld from '../../../assets/projects/szablony-ngdiagram/sld.webp';
+import av from '../../../assets/projects/szablony-ngdiagram/av.webp';
+import circuitFigma from '../../../assets/projects/szablony-ngdiagram/circuit-figma.webp';
+
+## Kontekst i ograniczenia
+
+ngDiagram to otwarta biblioteka do budowania diagramów w Angularze, którą rozwija Synergy Codes. Szablon to mały, działający edytor dla jednej branży. Każdy może go skopiować i przerobić na własny produkt.
+
+Zakres był celowo mały. Szablon miał pokazać możliwości, a nie zastąpić program, w którym inżynier pracuje od lat. Trudność polegała na tym, że inżynier i tak porówna go z tym programem.
+
+## Co było moje, a co zespołu
+
+<Contribution
+  mine={[
+    "Energetyka: research branży i konkurencji, scenariusz demo, układ panelu właściwości, UX i UI",
+    "Elektronika: UX i UI, w tym paleta komponentów, panel właściwości i motywy",
+    "AV: przegląd UX gotowego szablonu i poprawki przed publikacją",
+    "Uporządkowanie szablonów w Figmie na wspólnych tokenach",
+  ]}
+  team={[
+    "Kod szablonów i sama biblioteka",
+    "Wybór branż i cele produktu",
+    "Pierwsza wersja szablonu AV",
+    "Strony branżowe i kampanie",
+  ]}
+/>
+
+## Problem i dlaczego był ważny
+
+Szablon ma dwóch odbiorców i każdy patrzy na co innego.
+
+<Split
+  leftTitle="Osoba techniczna z branży"
+  left={[
+    "W kilka minut chce rozpoznać swoje symbole i swój sposób pracy",
+    "Jeden źle narysowany symbol psuje zaufanie do reszty",
+    "Musi umieć wynieść rysunek do CAD-a",
+  ]}
+  rightTitle="Deweloper"
+  right={[
+    "Chce skopiować kod i szybko zmienić go pod siebie",
+    "Nie chce walczyć z cudzym stylem i narzuconymi bibliotekami",
+    "Potrzebuje przykładu, który od razu coś robi",
+  ]}
+/>
+
+## Proces i decyzje
+
+Nie jestem elektrykiem. Żeby zaprojektować schemat stacji wysokiego napięcia, musiałem najpierw zrozumieć, co ludzie na nim czytają. Zebrałem na tablicy trzy tematy: kto i po co używa takiego edytora, co pokazują panele właściwości w innych programach i jak rysuje się symbole według normy.
+
+<Decision
+  title="Ile pól ma mieć panel właściwości?"
+  considered="Pełny zestaw parametrów, jak w dużych programach dla energetyki."
+  chosen="Kilka stałych pól na górze, a pod nimi pola zależne od symbolu. Wzorem był KiCad, otwarty program znany elektronikom."
+  rejected="szablon udawałby narzędzie obliczeniowe, którym nie jest. Symulację i sprawdzanie połączeń świadomie zostawiliśmy poza zakresem."
+/>
+
+<Decision
+  title="W jakim formacie rysunek ma wychodzić z edytora?"
+  considered="SVG, DXF i DWG."
+  chosen="Najpierw SVG jako szybki test, potem DXF, który otwierają programy CAD."
+  rejected="DWG jest formatem zamkniętym, a szablon ma być w całości otwarty."
+/>
+
+Symbole trzeba było jeszcze dopasować do siatki 8 px. Bez tego przewód nie trafia dokładnie w zacisk i przy dużym powiększeniu widać szczelinę.
+
+<Figure src={sld} alt="Edytor schematów jednokreskowych: symbole w kategoriach po lewej, pole transformatora 220/110 kV na canvasie" caption="Energetyka: pole transformatora 220/110 kV. Symbole są pogrupowane tak, jak myśli o nich branża." />
+
+## Rola AI w procesie
+
+<AiBox
+  tool="Claude"
+  usedFor="Research branż, których nie znałem: kto czyta schemat, jakie są normy, co pokazują konkurencyjne programy."
+  gave="Do pierwszego spotkania z zespołem przyszedłem z gotowym scenariuszem i propozycją panelu, mniej więcej po dziesięciu dniach od startu."
+  failed="Halucynacje. W branży z normami jeden zmyślony symbol wystarczy, żeby stracić wiarygodność, więc wyniki sprawdzałem w źródłach. [DO WERYFIKACJI: konkretny przykład]"
+/>
+
+Przy kolejnym szablonie, jeszcze nieopublikowanym, poszedłem dalej. Zamiast makiet w Figmie przygotowałem bazę wiedzy i interaktywne makiety w HTML. Każde twierdzenie z researchu dostało oznaczenie: sprawdzone, częściowo sprawdzone albo niesprawdzone. Deweloper buduje na tym demo, też z pomocą AI.
+
+## Rozwiązanie
+
+### Energetyka
+
+Upuszczasz symbol, łączysz zaciski, zmieniasz właściwości. Nowy symbol można wpiąć prosto w istniejący przewód, a edytor sam zrobi tam węzeł.
+
+<Clip src="/video/sld.mp4" poster="/video/sld.webp" width={1280} height={800} caption="Od pustego miejsca do eksportu DXF. Nagranie z działającego szablonu, 19 sekund, bez dźwięku." />
+
+### Elektronika
+
+Siedemnaście komponentów z wyszukiwarką i automatyczne oznaczenia: R1, R2, C1. Po starcie widzisz działający przykład, a nie pusty ekran: klasyczny układ, który miga diodą.
+
+<Figure src={circuitFigma} alt="Projekt edytora układów w Figmie: zaznaczony żółty przewód i panel z jego nazwą, opisem i specyfikacją" caption="Projekt w Figmie. Zaznaczony przewód świeci na żółto, a panel pokazuje tylko to, co go dotyczy." />
+
+### AV
+
+Tu wszedłem później, kiedy szablon już działał. Przeszedłem go jak użytkownik i zgłosiłem to, co przeszkadzało: brak wyraźnego stanu portu po najechaniu, brak podpowiedzi, niepogrupowaną paletę i uchwyty przewodów, które trudno było zrozumieć.
+
+<Figure src={av} alt="Schemat systemu AV: mikrofon, mikser, wzmacniacz, dwa głośniki i ekran połączone przewodami z etykietami" caption="AV: wejścia po lewej, wyjścia po prawej, a przewód jest podpisany na obu końcach." />
+
+## Rezultat i metryki
+
+<Metrics items={[
+  { value: "3", label: "Publiczne szablony z demem i kodem", source: "ngdiagram.dev, GitHub" },
+  { value: "15", label: "Symboli zgodnych z IEC 60617 w szablonie dla energetyki", source: "README szablonu" },
+  { value: "~5 tyg.", label: "Od researchu do publikacji szablonu dla energetyki", source: "Maj–czerwiec 2026" },
+  { value: "[DO UZUPEŁNIENIA]", label: "Odwiedziny dem i zapytania od firm", source: "Do zebrania: analityka i marketing" },
+]} />
+
+Nie wszystko wyszło od razu. Po publikacji szablonu dla energetyki trzeba było podnieść kontrast tekstów w nawigacji i panelu, a porty okazały się trudne do złapania kursorem.
+
+## Czego się nauczyłem
+
+Nie muszę być inżynierem, żeby projektować dla inżynierów, ale muszę wiedzieć, czego nie wiem, i sprawdzić to przed pierwszą makietą.
+
+Następnym razem sprawdziłbym kontrast i wielkość portów na działającej wersji przed publikacją, a nie po niej. [DO WERYFIKACJI: czy to Twój wniosek]
