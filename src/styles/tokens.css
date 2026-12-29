@@ -84,9 +84,9 @@
 
   /* ---------- Kształt ---------- */
   --radius-sm: 0.25rem;   /* 4: tagi */
-  --radius-md: 0.5rem;    /* 8: przyciski */
-  --radius-lg: 1rem;      /* 16: karty, obrazy */
-  --radius-xl: 1.5rem;    /* 24: duże kadry */
+  --radius-md: 0.375rem;  /* 6: drobne próbki */
+  --radius-lg: 0.5rem;    /* 8: bloki, obrazy w case study */
+  --radius-xl: 0.75rem;   /* 12: okładki, zdjęcie */
   --radius-full: 999px;
 
   --target-min: 3rem;     /* 48: cel dotykowy (Material 48 dp, Apple HIG 44 pt) */
@@ -98,7 +98,6 @@
   --duration-reveal: 700ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --reveal-distance: 1.5rem;  /* 24 */
   --stagger: 80ms;
 }
 

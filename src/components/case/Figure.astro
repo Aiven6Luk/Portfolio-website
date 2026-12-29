@@ -5,7 +5,7 @@ import Shot from './Shot.astro';
 interface Props { caption: string; src?: ImageMetadata; alt?: string; cover?: 'canvas' | 'tokens' | 'ai' | 'mobile' }
 const { caption, src, alt = '', cover = 'canvas' } = Astro.props;
 ---
-<figure class="fig" data-reveal>
+<figure class="fig">
   {src ? <Shot src={src} alt={alt} /> : <div class="fig-media"><Cover variant={cover} label={caption} /></div>}
   <figcaption class="t-small t-muted">{caption}</figcaption>
 </figure>

@@ -12,7 +12,7 @@ interface Props {
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const { title, description = t('meta.description'), altLangPath } = Astro.props;
-const fullTitle = title ? `${title} · Łukasz Iwaniec` : t('meta.title');
+const fullTitle = title ? `${title}, Łukasz Iwaniec` : t('meta.title');
 // Dopóki na stronie są placeholdery, wyszukiwarki jej nie indeksują.
 // Przy premierze z prawdziwymi case'ami zmień na true.
 const indexable = false;
@@ -45,32 +45,5 @@ const indexable = false;
     </main>
     <Footer lang={lang} />
 
-    <script>
-      // Reveal przy scrollu: ukrywa tylko to, co jest poniżej ekranu, i odsłania raz.
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const items = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
-      if (!reduce && 'IntersectionObserver' in window) {
-        const io = new IntersectionObserver(
-          (entries) => {
-            for (const e of entries) {
-              if (e.isIntersecting) {
-                e.target.classList.remove('reveal-pending');
-                io.unobserve(e.target);
-              }
-            }
-          },
-          { rootMargin: '0px 0px -10% 0px', threshold: 0.05 },
-        );
-        const vh = window.innerHeight;
-        for (const el of items) {
-          if (el.getBoundingClientRect().top > vh) {
-            el.classList.add('reveal-pending');
-            io.observe(el);
-          }
-        }
-        // Bezpiecznik: przed drukiem wszystko widoczne.
-        window.addEventListener('beforeprint', () => items.forEach((el) => el.classList.remove('reveal-pending')));
-      }
-    </script>
   </body>
 </html>

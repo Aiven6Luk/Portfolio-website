@@ -34,6 +34,7 @@ npm run build:preview  # kopia z linkami względnymi do preview/ (np. do otwarci
 - Treść jest widoczna bez JS. Animacje wyłączają się przy `prefers-reduced-motion`.
 - `draft: true` w case'ie pokazuje dopisek „Wersja robocza”. Usuń go, gdy znikną wszystkie `[DO WERYFIKACJI]` i `[DO UZUPEŁNIENIA]`.
 - Materiały objęte poufnością nie trafiają do repo ani na stronę bez zgody firmy lub klienta.
+- Nie używamy: numerków 01/02 i etykiet nad nagłówkami, kolorowej kreski z boku bloku, tagów-pigułek, identycznych kart w siatce, wielkich liczb w kafelkach, ozdobnych kropek, strzałek na przyciskach, pojawiania się sekcji przy scrollu.
 - Brak metryki = `[DO UZUPEŁNIENIA]`, nigdy zmyślona liczba.
 
 ## Publikacja (darmowy hosting)

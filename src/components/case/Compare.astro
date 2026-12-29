@@ -6,7 +6,7 @@ interface Item { src: ImageMetadata; alt: string; label: string }
 interface Props { items: [Item, Item]; caption: string }
 const { items, caption } = Astro.props;
 ---
-<figure class="compare" data-reveal>
+<figure class="compare">
   <div class="compare-grid">
     {items.map((i) => (
       <div class="compare-item">

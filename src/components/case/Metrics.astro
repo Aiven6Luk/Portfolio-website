@@ -1,39 +1,29 @@
 ---
-// Karty metryk. Brak liczby = "[DO UZUPEŁNIENIA]", nigdy zmyślona wartość.
+// Wyniki jako zwykła lista: liczba, co znaczy, skąd pochodzi. Brak liczby = "[DO UZUPEŁNIENIA]", nigdy zmyślona wartość.
 interface Metric { value: string; label: string; source: string }
 interface Props { items: Metric[] }
 const { items } = Astro.props;
 ---
-<ul class:list={['metrics', { 'is-pairs': items.length % 3 === 1 }]} role="list" data-reveal>
+<ul class="metrics" role="list">
   {items.map((m) => (
     <li class="metric">
       <p class:list={['metric-value', { 'is-missing': m.value.startsWith('[') }]}>{m.value}</p>
-      <p class="metric-label">{m.label}</p>
-      <p class="t-label t-muted metric-source">{m.source}</p>
+      <div class="metric-text">
+        <p>{m.label}</p>
+        <p class="t-small t-muted">{m.source}</p>
+      </div>
     </li>
   ))}
 </ul>
 <style>
-  .metrics {
-    display: grid;
-    gap: var(--space-4);
-    padding: 0;
-    margin-block: var(--space-8);
-  }
-  .metric {
-    display: grid;
-    gap: var(--space-3);
-    align-content: start;
-    padding: var(--space-6);
-    border-radius: var(--radius-lg);
-    background: var(--color-surface);
-  }
+  .metrics { display: grid; padding: 0; margin-block: var(--space-8); border-top: 1px solid var(--color-border); }
+  .metric { display: grid; gap: var(--space-2); padding-block: var(--space-5); border-bottom: 1px solid var(--color-border); }
+  .metric-text { display: grid; gap: var(--space-1); }
   .metric-value {
-    font-size: var(--fs-metric);
-    line-height: var(--lh-metric);
+    font-size: var(--fs-h3);
+    line-height: var(--lh-h3);
     font-weight: var(--weight-bold);
-    letter-spacing: var(--tracking-heading);
-    overflow-wrap: anywhere;
+    letter-spacing: var(--tracking-tight);
   }
   .metric-value.is-missing {
     font-size: var(--fs-small);
@@ -41,13 +31,8 @@ const { items } = Astro.props;
     font-weight: var(--weight-semibold);
     letter-spacing: 0;
     color: var(--color-secondary);
-    padding-block: var(--space-2);
   }
-  .metric-label { font-size: var(--fs-small); line-height: var(--lh-small); }
-  .metric-source { margin-top: var(--space-2); font-weight: var(--weight-regular); }
   @media (min-width: 40rem) {
-    .metrics { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
-    /* 4 karty: dwa rzędy po dwie zamiast samotnej karty w drugim rzędzie */
-    .metrics.is-pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .metric { grid-template-columns: 11rem minmax(0, 1fr); column-gap: var(--space-6); align-items: baseline; }
   }
 </style>

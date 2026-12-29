@@ -24,7 +24,6 @@ const t = useTranslations(lang);
 const d = entry.data;
 const chapters = headings.filter((h) => h.depth === 2);
 const nextSlug = next.id.replace(/^pl\//, '');
-const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
 <Base title={d.title} description={d.summary}>
@@ -37,9 +36,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
       {d.draft && <p class="sample-note t-label rise">{t('draft')}</p>}
       <h1 class="t-h1 case-title rise" style="--rise-index:1">{d.title}</h1>
 
-      <ol class="tldr rise" style="--rise-index:2" aria-label="TL;DR">
-        {d.tldr.map((line) => <li class="t-lead">{line}</li>)}
-      </ol>
+      <div class="tldr rise" style="--rise-index:2">
+        {d.tldr.map((line) => <p class="t-lead">{line}</p>)}
+      </div>
 
       <dl class="case-meta rise" style="--rise-index:3">
         <div><dt class="t-label t-muted">{t('case.role')}</dt><dd>{d.role}</dd></div>
@@ -77,8 +76,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <!-- Telefon i tablet: przewijany pasek rozdziałów przyklejony pod nagłówkiem -->
     <nav class="toc-bar" aria-label={t('case.toc')}>
       <ol role="list" class="toc-bar-list container" data-toc-bar>
-        {chapters.map((h, i) => (
-          <li><a href={`#${h.slug}`} data-toc-link><span class="toc-num">{pad(i + 1)}</span>{h.text}</a></li>
+        {chapters.map((h) => (
+          <li><a href={`#${h.slug}`} data-toc-link>{h.text}</a></li>
         ))}
       </ol>
     </nav>
@@ -87,8 +86,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <nav class="toc" aria-labelledby="toc-title">
         <p id="toc-title" class="t-label t-muted">{t('case.toc')}</p>
         <ol role="list">
-          {chapters.map((h, i) => (
-            <li><a href={`#${h.slug}`} data-toc-link><span class="toc-num">{pad(i + 1)}</span>{h.text}</a></li>
+          {chapters.map((h) => (
+            <li><a href={`#${h.slug}`} data-toc-link>{h.text}</a></li>
           ))}
         </ol>
       </nav>
@@ -178,25 +177,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     gap: var(--space-4);
     max-width: 48rem;
     margin: var(--space-4) 0 0;
-    padding: 0;
-    list-style: none;
-    counter-reset: tldr;
   }
-  .tldr li { position: relative; padding-left: var(--space-7); }
-  @media (min-width: 40rem) { .tldr li { padding-left: var(--space-8); } }
-  .tldr li::before {
-    counter-increment: tldr;
-    content: counter(tldr, decimal-leading-zero);
-    position: absolute;
-    left: 0;
-    top: 0.45em;
-    font-size: var(--fs-label);
-    line-height: var(--lh-label);
-    font-weight: var(--weight-semibold);
-    font-variant-numeric: tabular-nums;
-    color: var(--color-secondary);
-  }
-
   .case-meta {
     display: grid;
     gap: var(--space-5);
@@ -264,11 +245,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
   .toc-bar-list a:active { background: var(--color-surface); }
   .toc-bar-list a[aria-current='true'] { background: var(--color-ink); color: var(--color-on-ink); }
-  .toc-bar-list a[aria-current='true'] .toc-num { color: var(--color-accent-on-ink); }
-  .toc-bar .toc-num { font-variant-numeric: tabular-nums; font-weight: var(--weight-semibold); }
 
   /* Treść case'a */
-  .prose { counter-reset: chapter; min-width: 0; }
+  .prose { min-width: 0; }
   .prose > :global(p), .prose > :global(h2) { max-width: var(--measure); }
   .prose :global(h2) {
     scroll-margin-top: calc(var(--header-height) + var(--safe-top) + var(--space-12));
@@ -279,17 +258,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
     margin-bottom: var(--space-6);
   }
   .prose :global(h2:first-child) { margin-top: 0; }
-  .prose :global(h2)::before {
-    counter-increment: chapter;
-    content: counter(chapter, decimal-leading-zero);
-    display: block;
-    margin-bottom: var(--space-4);
-    font-size: var(--fs-label);
-    line-height: var(--lh-label);
-    font-weight: var(--weight-semibold);
-    font-variant-numeric: tabular-nums;
-    color: var(--color-secondary);
-  }
   .prose > :global(p) { margin-bottom: var(--space-5); }
   .prose :global(h3) { margin: 0; }
   /* Podrozdział pisany wprost w Markdownie (### ...) */
@@ -366,7 +334,5 @@ const pad = (n: number) => String(n).padStart(2, '0');
     }
     .toc a:hover { color: var(--color-text); }
     .toc a[aria-current='true'] { color: var(--color-text); font-weight: var(--weight-semibold); }
-    .toc a[aria-current='true'] .toc-num { color: var(--color-secondary); }
-    .toc-num { font-variant-numeric: tabular-nums; font-weight: var(--weight-semibold); color: var(--color-text-muted); min-width: 1.5em; }
   }
 </style>

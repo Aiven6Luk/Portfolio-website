@@ -8,7 +8,7 @@ interface Props { title: string; before: string; after: string; cover?: 'canvas'
 const { title, before, after, cover = 'canvas', src, alt = '' } = Astro.props;
 const t = useTranslations(getLangFromUrl(Astro.url));
 ---
-<section class="change" data-reveal>
+<section class="change">
   <h3 class="t-h3">{title}</h3>
   <div class="change-grid">
     <div class="change-col"><p class="t-label t-muted">{t('change.before')}</p><p>{before}</p></div>
@@ -22,7 +22,6 @@ const t = useTranslations(getLangFromUrl(Astro.url));
   .change { display: grid; gap: var(--space-5); margin-block: var(--space-9); }
   .change-grid { display: grid; gap: var(--space-5); }
   .change-col { display: grid; gap: var(--space-2); align-content: start; font-size: var(--fs-small); line-height: var(--lh-small); }
-  .is-after { padding-left: var(--space-4); border-left: 3px solid var(--color-accent); }
   .change-media { border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 16 / 10; margin-top: var(--space-3); }
   @media (min-width: 40rem) {
     .change-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); }
