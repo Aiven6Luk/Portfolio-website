@@ -1,5 +1,5 @@
 ---
-// Prawdziwy zrzut ekranu. Klik otwiera pełną rozdzielczość, bo gęste ekrany są nieczytelne na telefonie.
+// Prawdziwy zrzut ekranu. Klik powiększa go na tej samej karcie (Lightbox.astro), bo gęste ekrany są nieczytelne na telefonie.
 import type { ImageMetadata } from 'astro';
 import { Image, getImage } from 'astro:assets';
 import { getLangFromUrl, useTranslations } from '../../i18n/ui';
@@ -8,7 +8,7 @@ const { src, alt, sizes = '(min-width: 75rem) 48rem, 100vw' } = Astro.props;
 const t = useTranslations(getLangFromUrl(Astro.url));
 const full = await getImage({ src, format: 'webp', quality: 88 });
 ---
-<a class="shot" href={full.src} target="_blank" rel="noopener">
+<a class="shot" href={full.src} data-zoom data-width={src.width} data-height={src.height}>
   <Image src={src} alt={alt} widths={[480, 800, 1200, 1800]} sizes={sizes} loading="lazy" />
   <span class="visually-hidden">{t('figure.zoom')}</span>
 </a>
