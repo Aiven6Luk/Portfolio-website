@@ -6,7 +6,7 @@ interface Props { rows: Row[] }
 const { rows } = Astro.props;
 const t = useTranslations(getLangFromUrl(Astro.url));
 ---
-<ol class="dialog" role="list" data-reveal>
+<ol class="dialog" role="list">
   {rows.map((r) => (
     <li>
       <dl>

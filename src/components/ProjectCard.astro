@@ -24,7 +24,7 @@ const t = useTranslations(lang);
 const href = localizePath(`/projekty/${slug}/`, lang);
 ---
 
-<article class:list={['card', `card--${size}`]} data-reveal style={`--reveal-index:${index}`}>
+<article class:list={['card', `card--${size}`]}>
   <div class="card-media" style={`view-transition-name: cover-${slug}`}>
     {coverImage
       ? <Image src={coverImage} alt="" widths={[480, 800, 1200, 1800]} sizes="(min-width: 75rem) 72rem, 100vw" loading={index === 0 ? 'eager' : 'lazy'} />
@@ -41,14 +41,12 @@ const href = localizePath(`/projekty/${slug}/`, lang);
       <dl class="meta">
         <div><dt class="t-label t-muted">{t('project.role')}</dt><dd>{role}</dd></div>
         <div><dt class="t-label t-muted">{t('project.year')}</dt><dd>{year}</dd></div>
+        <div class="meta-area"><dt class="t-label t-muted">{t('project.area')}</dt><dd>{tags.join(', ')}</dd></div>
       </dl>
-      <ul class="tags" aria-label="Tagi">
-        {tags.map((tag) => <li class="tag">{tag}</li>)}
-      </ul>
     </div>
   </div>
   <span class="card-cta t-small" aria-hidden="true">
-    {t('project.cta')} <span class="arrow">→</span>
+    {t('project.cta')}
   </span>
   {sample && <p class="sample-note t-label">{t('sample')}</p>}
   {draft && <p class="sample-note t-label">{t('draft')}</p>}
@@ -71,9 +69,6 @@ const href = localizePath(`/projekty/${slug}/`, lang);
     isolation: isolate;
   }
   .card-media :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
-  .card-media :global(:is(svg, img)) {
-    transition: transform var(--duration-reveal) var(--ease-out);
-  }
   .card-body {
     display: grid;
     gap: var(--space-5);
@@ -88,8 +83,9 @@ const href = localizePath(`/projekty/${slug}/`, lang);
   }
   .card-summary { max-width: var(--measure); }
   .card-meta { display: grid; gap: var(--space-4); align-content: start; }
-  .meta { display: flex; gap: var(--space-8); }
-  .meta div { display: grid; gap: var(--space-1); }
+  .meta { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-5) var(--space-6); }
+  .meta-area { grid-column: 1 / -1; }
+  .meta div { display: grid; gap: var(--space-1); align-content: start; }
   .meta dd { margin: 0; font-size: var(--fs-small); line-height: var(--lh-small); }
   .card-cta {
     display: inline-flex;
@@ -97,8 +93,11 @@ const href = localizePath(`/projekty/${slug}/`, lang);
     gap: var(--space-2);
     font-weight: var(--weight-semibold);
     min-height: var(--target-min);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: var(--color-border-strong);
   }
-  .card-cta .arrow { transition: transform var(--duration-base) var(--ease-out); }
 
   /* Dotyk: krótka informacja zwrotna zamiast hovera */
   @media (hover: none) {
@@ -108,12 +107,10 @@ const href = localizePath(`/projekty/${slug}/`, lang);
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .card:hover .card-media :global(:is(svg, img)) { transform: scale(1.03); }
     /* Stan zaznaczenia jak w narzędziu do projektowania */
     .card:hover .card-media { box-shadow: 0 0 0 2px var(--color-accent); }
     .card:hover .card-title { text-decoration-color: var(--color-accent); }
     .card:hover .card-cta { color: var(--color-secondary); }
-    .card:hover .card-cta .arrow { transform: translateX(4px); }
   }
 
   @media (min-width: 64rem) {
@@ -121,7 +118,6 @@ const href = localizePath(`/projekty/${slug}/`, lang);
       grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
       gap: var(--space-8);
     }
-    .card--large .card-meta { justify-items: start; }
     .card--large .card-media { aspect-ratio: 16 / 9; }
     .card--large .card-title { font-size: var(--fs-title); line-height: var(--lh-title); letter-spacing: var(--tracking-heading); font-weight: var(--weight-bold); }
   }

@@ -5,8 +5,7 @@ interface Props { title: string; considered: string; chosen: string; rejected: s
 const { title, considered, chosen, rejected } = Astro.props;
 const t = useTranslations(getLangFromUrl(Astro.url));
 ---
-<aside class="decision" data-reveal>
-  <p class="t-label decision-kicker">Decyzja</p>
+<aside class="decision">
   <h3 class="t-h3">{title}</h3>
   <dl class="decision-grid">
     <div><dt class="t-label t-muted">{t('decision.considered')}</dt><dd>{considered}</dd></div>
@@ -23,12 +22,10 @@ const t = useTranslations(getLangFromUrl(Astro.url));
     background: var(--color-surface);
     margin-block: var(--space-8);
   }
-  .decision-kicker { color: var(--color-secondary); }
   .decision-grid { display: grid; gap: var(--space-5); }
   .decision-grid div { display: grid; gap: var(--space-2); align-content: start; }
   .decision-grid dd { margin: 0; font-size: var(--fs-small); line-height: var(--lh-small); }
-  .decision-grid > div { padding-left: var(--space-4); border-left: 3px solid transparent; }
-  .is-chosen { border-left-color: var(--color-accent) !important; }
+  .is-chosen dd { font-weight: var(--weight-semibold); }
   @media (min-width: 40rem) {
     .decision { padding: var(--space-8); }
   }

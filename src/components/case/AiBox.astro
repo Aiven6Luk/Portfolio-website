@@ -11,8 +11,7 @@ const rows = [
   [t('ai.failed'), failed],
 ];
 ---
-<aside class="ai-box" data-reveal>
-  <p class="t-label ai-kicker">{t('ai.box')}</p>
+<aside class="ai-box">
   <dl class="ai-grid">
     {rows.map(([k, v]) => <div><dt class="t-label">{k}</dt><dd>{v}</dd></div>)}
   </dl>
@@ -27,7 +26,6 @@ const rows = [
     color: var(--color-on-ink);
     margin-block: var(--space-8);
   }
-  .ai-kicker { color: var(--color-accent-on-ink); }
   .ai-grid { display: grid; gap: var(--space-5); }
   .ai-grid div { display: grid; gap: var(--space-2); }
   .ai-grid dt { color: var(--color-on-ink-muted); }

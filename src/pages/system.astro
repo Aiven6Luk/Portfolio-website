@@ -48,7 +48,6 @@ const fmt = (n: number) => n.toFixed(2).replace('.', ',');
 <Base title="Design system" description="Tokeny, kontrasty i komponenty, z których zbudowana jest ta strona.">
   <div class="container sys">
     <header class="sys-head">
-      <p class="t-label eyebrow">Design system</p>
       <h1 class="t-h1">Z czego zbudowana jest ta strona</h1>
       <p class="t-lead measure">
         Wszystkie kolory, rozmiary i odstępy pochodzą z jednego pliku z tokenami. Ta podstrona czyta go przy każdym budowaniu, więc pokazuje to, co naprawdę jest na stronie. Kontrasty są liczone automatycznie według WCAG 2.2.
@@ -102,7 +101,7 @@ const fmt = (n: number) => n.toFixed(2).replace('.', ',');
           <li class="type-row">
             <div class="type-meta">
               <span class="t-label">{t.label}</span>
-              <span class="t-small t-muted">{t.sizes.join(' · ')}</span>
+              <span class="t-small t-muted">{t.sizes.join(' / ')}</span>
             </div>
             <p class={t.cls}>{t.sample}</p>
           </li>
@@ -131,7 +130,7 @@ const fmt = (n: number) => n.toFixed(2).replace('.', ',');
           {radii.map((r) => (
             <li>
               <span class="radius" style={`border-radius: var(--${r.name})`}></span>
-              <span class="t-small">{r.name} · {remToPx(r.value)} px</span>
+              <span class="t-small">{r.name}, {remToPx(r.value)} px</span>
             </li>
           ))}
         </ul>
@@ -151,11 +150,10 @@ const fmt = (n: number) => n.toFixed(2).replace('.', ',');
       <h2 id="s6-t" class="t-h2">Komponenty</h2>
       <div class="components">
         <div class="row">
-          <a class="btn btn--primary" href="#s6">Przycisk główny <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--primary" href="#s6">Przycisk główny</a>
           <a class="btn btn--ghost" href="#s6">Przycisk drugorzędny</a>
           <a class="btn btn--primary btn--small" href="#s6">Mały</a>
         </div>
-        <ul class="tags" aria-label="Przykładowe tagi"><li class="tag">B2B</li><li class="tag">Design system</li><li class="tag">AI</li></ul>
         <p><a class="link" href="#s6">Link w treści</a></p>
         <Decision title="Blok decyzji" considered="Co rozważałem." chosen="Co wybrałem." rejected="dlaczego odrzuciłem inne opcje." />
         <AiBox tool="Narzędzie" usedFor="Do czego go użyłem." gave="Co to dało." failed="Gdzie zawiodło." />
@@ -167,7 +165,6 @@ const fmt = (n: number) => n.toFixed(2).replace('.', ',');
 <style>
   .sys { display: grid; gap: var(--block-gap); padding-block: var(--space-11) var(--section-gap); }
   .sys-head { display: grid; gap: var(--space-6); }
-  .eyebrow { color: var(--color-secondary); }
   .sys-nav ul { display: flex; flex-wrap: wrap; gap: var(--space-2); padding: 0; }
   .sys-nav a {
     display: inline-flex; align-items: center; min-height: var(--target-min);
