@@ -1,0 +1,38 @@
+---
+// Wyniki jako zwykła lista: liczba, co znaczy, skąd pochodzi. Brak liczby = "[DO UZUPEŁNIENIA]", nigdy zmyślona wartość.
+interface Metric { value: string; label: string; source: string }
+interface Props { items: Metric[] }
+const { items } = Astro.props;
+---
+<ul class="metrics" role="list">
+  {items.map((m) => (
+    <li class="metric">
+      <p class:list={['metric-value', { 'is-missing': m.value.startsWith('[') }]}>{m.value}</p>
+      <div class="metric-text">
+        <p>{m.label}</p>
+        <p class="t-small t-muted">{m.source}</p>
+      </div>
+    </li>
+  ))}
+</ul>
+<style>
+  .metrics { display: grid; padding: 0; margin-block: var(--space-8); border-top: 1px solid var(--color-border); }
+  .metric { display: grid; gap: var(--space-2); padding-block: var(--space-5); border-bottom: 1px solid var(--color-border); }
+  .metric-text { display: grid; gap: var(--space-1); }
+  .metric-value {
+    font-size: var(--fs-h3);
+    line-height: var(--lh-h3);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-tight);
+  }
+  .metric-value.is-missing {
+    font-size: var(--fs-small);
+    line-height: var(--lh-small);
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0;
+    color: var(--color-secondary);
+  }
+  @media (min-width: 40rem) {
+    .metric { grid-template-columns: 11rem minmax(0, 1fr); column-gap: var(--space-6); align-items: baseline; }
+  }
+</style>

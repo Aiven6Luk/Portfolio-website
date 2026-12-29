@@ -1,0 +1,138 @@
+---
+title: "Aplikacja do urlopów, która zaczęła się od pytania, czy jej potrzebujemy"
+order: 3
+summary: "Wewnętrzna aplikacja firmy, w której pracuję: wnioski urlopowe, akceptacja lidera i kalendarz zespołu. Od audytu konkurencji po gotowe ekrany."
+tldr:
+  - "Informacje o urlopach i pracownikach były w kilku miejscach. Firma chciała jednego, a my chcieliśmy wiedzieć, czy wymagania opierają się na rozmowach z ludźmi."
+  - "Design prowadziłem na równi z drugim product designerem: pytania o zakres, audyt konkurencji, struktura, wireframy, ekrany i style guide."
+  - "Aplikacja ruszyła na początku 2022 i była w codziennym użyciu co najmniej do 2025. Rok po starcie dostała wersję 2.0 dla HR."
+role: "Product Designer, UX/UI"
+year: "2021–2023"
+duration: "Design od sierpnia 2021, start na początku 2022, wersja 2.0 w marcu 2023"
+team:
+  - { role: "Product Designer", me: true }
+  - { role: "Product Designer, na równi ze mną" }
+  - { role: "Tech Lead" }
+  - { role: "Deweloperzy" }
+  - { role: "Analitycy biznesowi" }
+tools: ["Adobe XD", "After Effects", "Miro"]
+tags: ["Od zera", "Narzędzie wewnętrzne", "Role i uprawnienia"]
+coverImage: ../../../assets/projects/hydra/przeglad.webp
+coverAlt: "Hydra: dashboard pracownika z formularzem wniosku, obok powiększony kalendarz i lista urlopów zespołu"
+links:
+  - { label: "Projekt na Dribbble firmy", href: "https://dribbble.com/SynergyCodes/projects/5480860-Leave-Management-App" }
+draft: true
+---
+import Decision from '../../../components/case/Decision.astro';
+import Metrics from '../../../components/case/Metrics.astro';
+import Split from '../../../components/case/Split.astro';
+import Figure from '../../../components/case/Figure.astro';
+import Compare from '../../../components/case/Compare.astro';
+import Contribution from '../../../components/case/Contribution.astro';
+import lofi from '../../../assets/projects/hydra/lofi.webp';
+import dashboard from '../../../assets/projects/hydra/dashboard.webp';
+import wnioski from '../../../assets/projects/hydra/wnioski.webp';
+import pracownicy from '../../../assets/projects/hydra/pracownicy.webp';
+
+## Kontekst i ograniczenia
+
+Hydra to wewnętrzna aplikacja Synergy Codes, firmy, w której pracuję. Nazwa wzięła się z pomysłu na kilka „głów”: urlopy, struktura firmy, projekty, kalendarz i dashboard. Pierwsza powstała głowa od urlopów.
+
+Pierwsza wersja miała obsłużyć cztery role: pracownika, lidera, HR i administratora. Każda widzi te same urlopy, ale potrzebuje z nimi zrobić coś innego.
+
+## Co było moje, a co zespołu
+
+Design robiliśmy we dwie osoby i dzieliliśmy się nim po równo. Dlatego w tym case'ie często piszę „my”.
+
+<Contribution
+  mine={[
+    "Pytania do wymagań i do zakresu pierwszej wersji",
+    "Audyt konkurencji: Inewi, HRnest i Calamari",
+    "Struktura aplikacji, przepływ wniosku i wireframy",
+    "Ekrany, style guide i animacje promocyjne",
+  ]}
+  team={[
+    "Wizja produktu i lista wymagań",
+    "Kod aplikacji",
+    "Warsztaty event storming, w których uczestniczył też design",
+    "Wdrożenie i utrzymanie wersji 2.0",
+  ]}
+/>
+
+[DO WERYFIKACJI: które moduły prowadziłem ja i co zrobiłem w wersji 2.0]
+
+## Problem i dlaczego był ważny
+
+<Split
+  leftTitle="Pracownik"
+  left={[
+    "Chce złożyć wniosek bez maili i szukania zasad",
+    "Chce wiedzieć, ile dni mu zostało i co przepada 31 marca",
+    "Chce sprawdzić, kto z zespołu jest wtedy na urlopie",
+  ]}
+  rightTitle="Lider i HR"
+  right={[
+    "Lider chce szybko zaakceptować wniosek albo odrzucić go z powodem",
+    "Lider planuje pracę zespołu wokół urlopów",
+    "HR przypisuje dni, zmienia dane i robi raporty",
+  ]}
+/>
+
+## Proces i decyzje
+
+Zanim narysowaliśmy pierwszy ekran, spisaliśmy pytania do wymagań. Najważniejsze brzmiały: dlaczego budujemy swoje narzędzie, skoro są gotowe, i czy ktoś rozmawiał z ludźmi, którzy będą z niego korzystać. Zaproponowaliśmy, żeby w razie czego cofnąć się o dwa kroki i zrobić choć podstawowe badania. [DO UZUPEŁNIENIA: co firma odpowiedziała i czy badania się odbyły]
+
+Potem przeszliśmy przez trzy gotowe aplikacje i ocenialiśmy je tak samo: pierwsze wrażenie, interakcja, wygląd i treść. Przydały się też ich braki. W jednej z nich nie było przycisku do dodania urlopu ani informacji, ile dni zostało. U nas liczniki dni trafiły na samą górę, a przycisk nowego wniosku jest widoczny na każdym ekranie.
+
+<Decision
+  title="Co pracownik ma zobaczyć zaraz po zalogowaniu?"
+  considered="Kalendarz całego zespołu na stronie głównej, tak jak w wymaganiach. [DO WERYFIKACJI]"
+  chosen="Formularz wniosku z podglądem kalendarza. Urlopy zespołu to mała lista obok, a pełny kalendarz dostał osobny ekran."
+  rejected="pracownik wchodzi tu głównie po to, żeby wziąć urlop. Kalendarz całego zespołu jest potrzebny częściej liderowi."
+/>
+
+<Decision
+  title="Skąd można złożyć wniosek?"
+  considered="Z formularza na dashboardzie, ze stałego przycisku w górnej belce albo z kalendarza zespołu, klikając konkretny dzień."
+  chosen="Dashboard i stały przycisk New request."
+  rejected="wejście z kalendarza nie trafiło do ekranów końcowych. [DO UZUPEŁNIENIA: dlaczego z niego zrezygnowaliśmy]"
+/>
+
+<Compare
+  items={[
+    { src: lofi, alt: "Wireframe dashboardu: liczniki dni, formularz wniosku z kalendarzem, urlopy zespołu i ostatnie wnioski", label: "Wireframe" },
+    { src: dashboard, alt: "Gotowy dashboard w fiolecie i błękicie, z tym samym układem liczników, formularza i list", label: "Ekran końcowy" },
+  ]}
+  caption="Układ z wireframe'u przetrwał do końca. Imiona i zdjęcia na wszystkich ekranach są przykładowe."
+/>
+
+## Rozwiązanie
+
+### Lider widzi komplet i decyduje
+
+Każdy wniosek to karta: daty, liczba dni, typ urlopu i komentarz, a na dole dwa przyciski. Kalendarz i urlopy zespołu są obok, więc lider nie musi zmieniać ekranu, żeby sprawdzić, czy ktoś już wtedy ma wolne.
+
+<Figure src={wnioski} alt="Trzy karty wniosków z przyciskami Reject i Approve, po prawej kalendarz i lista urlopów zespołu" caption="Wnioski do akceptacji. Odrzucenie prosi o podanie powodu." />
+
+### HR pracuje na wielu osobach naraz
+
+Lista pracowników ma filtry, które można zapisać, wybór kolumn i akcje na zaznaczonych osobach. Akcje masowe podpatrzyliśmy w audycie, to była jedna z mocnych stron HRnest.
+
+<Figure src={pracownicy} alt="Tabela pracowników z filtrami, zapisanymi filtrami, wyborem kolumn i polami zaznaczenia przy wierszach" caption="Panel administratora: filtry, zapisane widoki i akcje masowe." />
+
+## Rezultat i metryki
+
+<Metrics items={[
+  { value: "~3 lata", label: "W codziennym użyciu w firmie", source: "2022–2025" },
+  { value: "4", label: "Role w pierwszej wersji: pracownik, lider, HR, administrator", source: "Zakres MVP" },
+  { value: "3", label: "Aplikacje w audycie konkurencji", source: "Sierpień 2021" },
+  { value: "[DO UZUPEŁNIENIA]", label: "Osób korzystających i złożonych wniosków", source: "Do sprawdzenia w firmie" },
+]} />
+
+W marcu 2023 wyszła wersja 2.0. Dane osobowe i urlopy, wcześniej w jednej tabeli, zostały rozdzielone na dwa moduły, a HR dostał widok struktury firmy.
+
+## Czego się nauczyłem
+
+Po pierwszej fazie usiedliśmy do wspólnych warsztatów i okazało się, że głównym kłopotem były nazwy, zwłaszcza typów urlopów. Biznes i deweloperzy nie mieli wspólnego języka. Dziś zacząłbym od wspólnego słownika, zanim powstanie pierwszy formularz. [DO WERYFIKACJI: czy to Twój wniosek]
+
+Druga rzecz to wygląd. Szkło, cienie i jasne, drobne podpisy były w 2021 modne, ale dziś podniósłbym kontrast i powiększył najmniejsze teksty. [DO WERYFIKACJI: czy się pod tym podpisujesz]
